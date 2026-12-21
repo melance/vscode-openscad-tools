@@ -2,6 +2,10 @@
 
 ## \[Unreleased\]
 
+### Changed
+
+- 2026-12-21 — Renamed the independent fork to OpenSCAD Tools (`lb.openscad-tools`).
+
 ### Added
 
 - Syntax-based code folding for modules, code blocks, arrays and parameter lists.

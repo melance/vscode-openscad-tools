@@ -1,8 +1,8 @@
-# OpenSCAD for VS Code
+# OpenSCAD Tools
 
-Edit OpenSCAD files with all the luxuries of VSCode! Works with OpenSCAD v2019.05.
+Maintained by Lance Boudreaux.
 
-Project is available at: <https://github.com/Antyos/vscode-openscad>
+OpenSCAD Tools (`lb.openscad-tools`) is an independent fork of [OpenSCAD for VS Code](https://github.com/Antyos/vscode-openscad). It retains the `openscad.*` settings and commands. Disable the original extension before enabling this one to avoid conflicts.
 
 This extension builds upon the "scad" extension by `Erik Benson` and later expanded upon by GitHub user `atnbueno` <https://github.com/atnbueno/vscode-lang-scad>
 
@@ -135,19 +135,11 @@ For more information, see: [Using an external Editor with OpenSCAD](https://en.w
 
 ## Changelog
 
-See the changelog [here](https://github.com/Antyos/vscode-openscad/blob/master/CHANGELOG.md).
+See the changelog [here](CHANGELOG.md).
 
 ## Contributing
 
-I made this extension because I like OpenSCAD and there wasn't any language support in VS Code I liked. I currently maintain this extension as a side project, so I can't promise when I will get to adding new features. With that being said, please feel free to submit a pull request!
-
-If you would like to contribute, here's what you can do:
-
-1. Fork the repository: <https://github.com/Antyos/vscode-openscad.git>
-2. Install [pnpm](https://pnpm.io/installation)
-3. Run `pnpm install` to download node modules
-4. Make changes
-5. Submit a pull request!
+Install [pnpm](https://pnpm.io/installation) and run `pnpm install` from the repository root.
 
 ### Running Unit Tests
 

@@ -11,7 +11,7 @@ import { PreviewManager } from 'src/preview/preview-manager';
 import { registerFolding } from './folding/folding-provider';
 import { LoggingService } from './logging-service';
 
-const extensionName = process.env.EXTENSION_NAME || 'antyos.openscad';
+const extensionName = process.env.EXTENSION_NAME || 'lb.openscad-tools';
 const extensionVersion = process.env.EXTENSION_VERSION || '0.0.0';
 
 /** Called when extension is activated */

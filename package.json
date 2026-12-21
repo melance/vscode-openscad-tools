@@ -1,9 +1,10 @@
 {
-    "name": "openscad",
-    "displayName": "OpenSCAD",
-    "description": "OpenSCAD highlighting, snippets, and more for VSCode!",
+    "name": "openscad-tools",
+    "displayName": "OpenSCAD Tools",
+    "description": "OpenSCAD syntax highlighting, code folding, regions, snippets, and preview in VS Code.",
     "version": "1.3.2",
-    "publisher": "Antyos",
+    "publisher": "lb",
+    "author": "Lance Boudreaux",
     "icon": "media/logo.png",
     "license": "SEE LICENSE IN LICENSE.txt",
     "engines": {
@@ -17,13 +18,13 @@
         "openscad",
         "scad"
     ],
-    "homepage": "https://github.com/Antyos/vscode-openscad/blob/master/README.md",
+    "homepage": "https://github.com/melance/vscode-openscad-tools#readme",
     "bugs": {
-        "url": "https://github.com/Antyos/vscode-openscad/issues"
+        "url": "https://github.com/melance/vscode-openscad-tools/issues"
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/Antyos/vscode-openscad"
+        "url": "https://github.com/melance/vscode-openscad-tools.git"
     },
     "activationEvents": [
         "workspaceContains:**/*.scad",

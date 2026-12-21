@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 
 export async function run(): Promise<void> {
-    const extension = vscode.extensions.getExtension('Antyos.openscad');
+    const extension = vscode.extensions.getExtension('lb.openscad-tools');
     if (!extension) {
         throw new Error('OpenSCAD extension is not available.');
     }
