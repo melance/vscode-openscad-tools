@@ -20,6 +20,9 @@ importers:
       node-html-parser:
         specifier: ^9.0.21
         version: 9.0.21
+      openscad-language-core:
+        specifier: link:../openscad-language-core
+        version: link:../openscad-language-core
     devDependencies:
       '@eslint/compat':
         specifier: ^2.1.1

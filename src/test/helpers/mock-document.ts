@@ -11,6 +11,8 @@ export function mockDocument(text: string) {
     let reads = 0;
 
     const document = {
+        fileName: 'test.scad',
+
         get version() {
             return version;
         },
