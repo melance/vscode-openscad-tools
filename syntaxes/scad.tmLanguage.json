@@ -466,7 +466,7 @@
       ]
     },
     "include": {
-      "match": "\\b(((?:include|use)))\\s*((<)[^>]*(>?))",
+      "match": "\\b((include|use))\\b(?:[ \\t]*((<)[^>]*(>?)))?",
       "captures": {
         "1": {
           "name": "keyword.control.$2.scad"
@@ -478,7 +478,7 @@
           "name": "punctuation.definition.string.begin.scad"
         },
         "5": {
-          "name": "punctuation.definition.string.begin.scad"
+          "name": "punctuation.definition.string.end.scad"
         }
       }
     },
