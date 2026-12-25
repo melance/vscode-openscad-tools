@@ -1,30 +1,94 @@
-import { getHoverInfo } from 'openscad-language-core';
+import { dirname, join } from 'node:path';
 import * as vscode from 'vscode';
 
 import { getParseResult } from '../language/parse-cache';
+import type { OpenscadExecutableManager } from '../preview/openscad-exe';
+import { findHover } from './find-hover';
 import { renderHover } from './render-hover';
 
+/** Read only the declaration directory's optional DocsGen settings. */
+async function readConfiguration(
+    filename: string
+): Promise<string | undefined> {
+    const uri = vscode.Uri.file(
+        join(dirname(filename), '.openscad_docsgen_rc')
+    );
+    const open = vscode.workspace.textDocuments.find(
+        (doc) => doc.uri.toString() === uri.toString()
+    );
+    if (open) return open.getText();
+    try {
+        const data = await vscode.workspace.fs.readFile(uri);
+        // Some BOSL2 releases use single-byte nonbreaking spaces in headers.
+        try {
+            return new TextDecoder('utf-8', { fatal: true }).decode(data);
+        } catch {
+            return new TextDecoder('windows-1252').decode(data);
+        }
+    } catch {
+        return undefined;
+    }
+}
+
 /** Registers OpenSCAD hover support. */
-export function registerHover(context: vscode.ExtensionContext): void {
+export function registerHover(
+    context: vscode.ExtensionContext,
+    manager: OpenscadExecutableManager
+): void {
     context.subscriptions.push(
-        vscode.languages.registerHoverProvider('scad', new ScadHoverProvider())
+        vscode.languages.registerHoverProvider(
+            'scad',
+            new ScadHoverProvider(manager)
+        )
     );
 }
 
 /** Provides hover information for OpenSCAD identifiers. */
 export class ScadHoverProvider implements vscode.HoverProvider {
-    public provideHover(
+    public constructor(private readonly manager: OpenscadExecutableManager) {}
+
+    public async provideHover(
         document: vscode.TextDocument,
         position: vscode.Position,
         token: vscode.CancellationToken
-    ): vscode.Hover | undefined {
+    ): Promise<vscode.Hover | undefined> {
         if (token.isCancellationRequested) return undefined;
 
         const result = getParseResult(document);
         const offset = document.offsetAt(position);
-        const info = getHoverInfo(result, offset);
+        const version = document.version;
+        const info = await findHover(document.fileName, result, offset, {
+            configuration: readConfiguration,
+            location: (file, line, column) =>
+                vscode.Uri.file(file)
+                    .with({ fragment: 'L' + line + ',' + column })
+                    .toString(),
+            paths: () => this.manager.getLibraryPaths(),
+            cancelled: () =>
+                token.isCancellationRequested || version !== document.version,
+            async read(filename) {
+                let library: vscode.TextDocument;
+                try {
+                    library = await vscode.workspace.openTextDocument(
+                        vscode.Uri.file(filename)
+                    );
+                } catch {
+                    return undefined;
+                }
+                if (token.isCancellationRequested) return undefined;
+                return {
+                    result: getParseResult(library),
+                    text: library.getText(),
+                };
+            },
+        });
 
-        if (!info) return undefined;
+        if (
+            !info ||
+            token.isCancellationRequested ||
+            version !== document.version
+        )
+            return undefined;
 
         const range = new vscode.Range(
             document.positionAt(info.range.start.offset),

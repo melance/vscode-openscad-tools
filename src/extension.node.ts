@@ -73,7 +73,7 @@ export function activate(context: vscode.ExtensionContext): void {
     ];
 
     registerFolding(context);
-    registerHover(context);
+    registerHover(context, executableManager);
     registerPathCompletion(context, executableManager);
 
     // Register commands, event listeners, and status bar item

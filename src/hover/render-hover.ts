@@ -2,6 +2,8 @@ import { basename } from 'node:path';
 import type { HoverInfo, SymbolScope } from 'openscad-language-core';
 import * as vscode from 'vscode';
 
+import { splitDocumentation } from './hover-documentation';
+
 /** Builds the qualified name prefix for an enclosing scope. */
 function scopePrefix(scope: SymbolScope): string {
     if (scope.kind === 'module' || scope.kind === 'function') {
@@ -58,10 +60,10 @@ export function renderHover(info: HoverInfo): vscode.MarkdownString {
         markdown.appendCodeblock(info.signature.text, 'scad');
     }
 
-    // Documentation
-    if (info.documentation) {
+    const { synopsis, details } = splitDocumentation(info.documentation);
+    if (synopsis) {
         markdown.appendMarkdown('\n\n');
-        markdown.appendMarkdown(info.documentation);
+        markdown.appendMarkdown(synopsis);
     }
 
     // Declaration location
@@ -76,6 +78,11 @@ export function renderHover(info: HoverInfo): vscode.MarkdownString {
     markdown.appendMarkdown('\n\n[');
     markdown.appendText(`${filename}:${line}`);
     markdown.appendMarkdown(`](<${uri.toString()}>)`);
+
+    if (details) {
+        markdown.appendMarkdown('\n\n');
+        markdown.appendMarkdown(details);
+    }
 
     return markdown;
 }
