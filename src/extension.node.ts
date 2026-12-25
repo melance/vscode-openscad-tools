@@ -7,7 +7,9 @@
 import * as vscode from 'vscode';
 
 import { Cheatsheet } from 'src/cheatsheet/cheatsheet-panel';
+import { OpenscadExecutableManager } from 'src/preview/openscad-exe';
 import { PreviewManager } from 'src/preview/preview-manager';
+import { registerPathCompletion } from './completion/path-completion-provider';
 import { registerFolding } from './folding/folding-provider';
 import { registerHover } from './hover/hover-provider';
 import { LoggingService } from './logging-service';
@@ -22,7 +24,16 @@ export function activate(context: vscode.ExtensionContext): void {
     loggingService.logInfo(`Activating ${extensionName} v${extensionVersion}`);
 
     /** New launch object */
-    const previewManager = new PreviewManager(loggingService, context);
+    const executableManager = new OpenscadExecutableManager(
+        loggingService,
+        context
+    );
+
+    const previewManager = new PreviewManager(
+        loggingService,
+        context,
+        executableManager
+    );
 
     // Register commands
     const commands = [
@@ -63,6 +74,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
     registerFolding(context);
     registerHover(context);
+    registerPathCompletion(context, executableManager);
 
     // Register commands, event listeners, and status bar item
     context.subscriptions.push(

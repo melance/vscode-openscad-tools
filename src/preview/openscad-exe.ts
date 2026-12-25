@@ -13,7 +13,12 @@ import { promisify } from 'util';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 import commandExists = require('command-exists');
 import { realpath } from 'fs/promises';
-import { ExtensionContext } from 'vscode';
+import * as path from 'node:path';
+import {
+    getLibraryPaths as getDefaultLibraryPaths,
+    parseLibraryInfo,
+} from 'openscad-language-core';
+import { ExtensionContext, workspace } from 'vscode';
 
 import { LoggingService } from 'src/logging-service';
 
@@ -70,10 +75,47 @@ export class OpenscadExecutableManager {
     private openscadPath?: string;
     private arguments_: string[] = [];
 
+    private libraryPaths?: Promise<readonly string[]>;
+
     public constructor(
         private readonly loggingService: LoggingService,
         private readonly context: ExtensionContext
     ) {}
+
+    private getFallbackLibraryPaths(): string[] {
+        return getDefaultLibraryPaths({
+            workingDirectory: this.context.extensionPath,
+            environmentPaths: process.env.OPENSCADPATH,
+        });
+    }
+
+    private async discoverLibraryPaths(
+        executable: OpenscadExecutable
+    ): Promise<readonly string[]> {
+        const workingDirectory = this.context.extensionPath;
+
+        const { stdout, stderr } = await execFile(
+            executable.filePath,
+            [...executable.arguments_, '--info'],
+            {
+                cwd: workingDirectory,
+                windowsHide: true,
+                timeout: 10_000,
+            }
+        );
+
+        const directories = parseLibraryInfo(`${stdout}\n${stderr}`);
+
+        if (directories.length === 0) {
+            throw new Error('No OpenSCAD library paths found.');
+        }
+
+        const normalized = directories.map((directory) =>
+            path.resolve(workingDirectory, directory)
+        );
+
+        return [...new Set(normalized)];
+    }
 
     private async getOpenscadVersion(
         openscadPath: string,
@@ -119,6 +161,7 @@ export class OpenscadExecutableManager {
         this.openscadPath = newOpenscadPath;
         this.arguments_ = newArguments;
         this.openscadExecutable = undefined;
+        this.libraryPaths = undefined;
 
         // Use platform default if not specified
         let openscadPath = this.getPath();
@@ -189,6 +232,37 @@ export class OpenscadExecutableManager {
     /** A valid openscad executable or undefined */
     public get executable() {
         return this.openscadExecutable;
+    }
+
+    /** Returns the ordered OpenSCAD library search paths. */
+    public getLibraryPaths(): Promise<readonly string[]> {
+        const executable = this.openscadExecutable;
+
+        if (!workspace.isTrusted || !executable) {
+            return Promise.resolve(this.getFallbackLibraryPaths());
+        }
+
+        if (this.libraryPaths) {
+            return this.libraryPaths;
+        }
+
+        const pending = this.discoverLibraryPaths(executable).catch(
+            (error: unknown) => {
+                this.loggingService.logWarning(
+                    `Unable to discover OpenSCAD library paths: ${error}`
+                );
+
+                if (this.libraryPaths === pending) {
+                    this.libraryPaths = undefined;
+                }
+
+                return this.getFallbackLibraryPaths();
+            }
+        );
+
+        this.libraryPaths = pending;
+
+        return pending;
     }
 
     /** The current path the manager is looking for openscad at. Not guaranteed

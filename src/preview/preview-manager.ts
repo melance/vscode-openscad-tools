@@ -53,9 +53,6 @@ export class PreviewManager {
     private previewStore: PreviewStore;
     private config: ScadConfig = {};
     private variableResolver: VariableResolver;
-    private openscadExecutableManager: OpenscadExecutableManager;
-
-    // public activate() {}
 
     /** Opens file in OpenSCAD */
     public async openFile(
@@ -116,7 +113,7 @@ export class PreviewManager {
         const exportFileExtensionList = getExportFileExtensionList(
             this.openscadExecutableManager.executable
         );
-        
+
         if (promptForFileExtension) {
             const pick = await vscode.window.showQuickPick(
                 exportFileExtensionList,
@@ -129,8 +126,7 @@ export class PreviewManager {
             return <ExportFileExtension>(
                 this.config.preferredExportFileExtension
             );
-        }
-        else if (!(fileExtension in exportFileExtensionList)) {
+        } else if (!(fileExtension in exportFileExtensionList)) {
             const message = `Invalid file extension: "${fileExtension}" for OpenSCAD version ${this.openscadExecutableManager.executable?.version.raw ?? 'unknown'}.`;
             this.loggingService.logError(message);
             vscode.window.showErrorMessage(message);
@@ -341,15 +337,13 @@ export class PreviewManager {
 
     public constructor(
         private loggingService: LoggingService,
-        private context: vscode.ExtensionContext
+        private context: vscode.ExtensionContext,
+        private readonly openscadExecutableManager: OpenscadExecutableManager
     ) {
         this.previewStore = new PreviewStore(this.loggingService, this.context);
         this.variableResolver = new VariableResolver(this.loggingService);
-        this.openscadExecutableManager = new OpenscadExecutableManager(
-            this.loggingService,
-            this.context
-        );
-        // Load configutation
+
+        // Load configuration
         this.onDidChangeConfiguration(
             vscode.workspace.getConfiguration('openscad')
         );

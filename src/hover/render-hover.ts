@@ -14,21 +14,6 @@ function scopePrefix(scope: SymbolScope): string {
     return '';
 }
 
-/** Formats the complete hierarchy of an enclosing scope. */
-function formatScope(scope: SymbolScope): string {
-    if (scope.kind === 'global' || scope.kind === 'local') {
-        return scope.kind;
-    }
-
-    if (!('parent' in scope || 'name' in scope)) {
-        return 'anonymous function';
-    }
-
-    const name = scope.name ? `${scope.name}()` : 'anonymous function';
-
-    return scope.parent ? `${formatScope(scope.parent)} → ${name}` : name;
-}
-
 /** Formats the classification and fully qualified declaration. */
 function formatHeader(info: HoverInfo): string {
     const prefix = scopePrefix(info.scope);
