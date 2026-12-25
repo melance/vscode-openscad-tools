@@ -1,0 +1,1266 @@
+[
+    {
+        "kind": "module",
+        "name": "assign",
+        "synopsis": "Sets local variable values for child statements.",
+        "manual": "Conditional_and_Iterator_Functions#Assign_Statement",
+        "availability": "2021.01",
+        "parameters": "...",
+        "description": "Binds names for the child statement. Use a regular assignment or let() in new code. Unlike assign(), let() allows later bindings to refer to earlier ones.",
+        "usage": ["assign(side=10) cube(side);", "let(side=10) cube(side);"],
+        "deprecated": true
+    },
+    {
+        "kind": "module",
+        "name": "assert",
+        "synopsis": "Stops evaluation with an error if the condition is false.",
+        "manual": "Other_Language_Features#assert",
+        "availability": "both",
+        "parameters": "condition, message",
+        "description": "Checks a condition before evaluating its children. If the condition fails, OpenSCAD stops evaluation and reports the optional message.",
+        "usage": ["assert(10 > 0, \"Size must be positive\") cube(10);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "children",
+        "synopsis": "Evaluates all child statements or the children selected by index.",
+        "manual": "User-Defined_Functions_and_Modules#Children",
+        "availability": "both",
+        "parameters": "index",
+        "description": "Inside a module, select the geometry supplied by the caller. Omit the index for all children, or pass a zero-based index, range or list to select particular children.",
+        "usage": [
+            "module first() { children(0); } first() { cube(5); sphere(3); }"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "circle",
+        "synopsis": "Creates a 2D circle from a radius or diameter.",
+        "manual": "Using_the_2D_Subsystem#circle",
+        "availability": "both",
+        "parameters": "r = 1",
+        "named": "d",
+        "description": "Draws a filled disk centered at the origin in the XY plane. Specify either the radius or the named diameter. Use $fn to set a fixed number of sides.",
+        "usage": ["circle(5);", "circle(d=10, $fn=64);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "color",
+        "synopsis": "Sets the preview color and opacity of child geometry.",
+        "manual": "Transformations#color",
+        "availability": "both",
+        "parameters": "c, alpha",
+        "description": "Accepts a color name, html hex value, or an RGB or RGBA vector with components between zero and one. An optional alpha value controls opacity in preview.",
+        "usage": [
+            "color(\"teal\", 0.6) cube(8);",
+            "color([1, 0.5, 0]) sphere(4);",
+            "color(\"#AB124A\", 0.75) cube(12);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "cube",
+        "synopsis": "Creates a cube or rectangular solid, optionally centered at the origin.",
+        "manual": "Primitive_Solids#cube",
+        "availability": "both",
+        "parameters": "size = 1, center = false",
+        "description": "Pass a single size for equal sides or a vector of X, Y and Z dimensions. By default one corner is at the origin and the solid extends along the positive axes. Set center to true to place its midpoint at the origin.",
+        "usage": ["cube(10);", "cube([20, 10, 5], center=true);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "cylinder",
+        "synopsis": "Creates a cylinder, cone, or truncated cone along the Z axis.",
+        "manual": "Primitive_Solids#cylinder",
+        "availability": "both",
+        "parameters": "h = 1, r1 = 1, r2 = 1, center = false",
+        "named": "r, d, d1, d2",
+        "description": "Use r or d for a constant cross-section. Set the bottom and top radii with r1 and r2, or diameters with d1 and d2. A zero end radius creates a cone. Centering shifts the solid along Z.",
+        "usage": [
+            "cylinder(h=10, d=6, center=true);",
+            "cylinder(h=12, r1=8, r2=0);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "difference",
+        "synopsis": "Subtracts the other children from the first child.",
+        "manual": "CSG_Modelling#difference",
+        "availability": "both",
+        "parameters": "",
+        "description": "Keeps the first child and cuts away the volume or area occupied by subsequent children. Extend through-cutters slightly beyond both faces to avoid coincident surfaces.",
+        "usage": [
+            "difference() { cube(10, center=true); cylinder(h=12, r=2, center=true); }"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "echo",
+        "synopsis": "Writes the supplied values to the OpenSCAD console. Use it to inspect values while debugging a model or expression.",
+        "manual": "Other_Language_Features#Echo_Statements",
+        "availability": "both",
+        "parameters": "...",
+        "description": "Prints values while evaluating a model. Named arguments label the output and make related measurements easier to distinguish. The statement produces no geometry of its own.",
+        "usage": ["echo(width=20, height=5);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "hull",
+        "synopsis": "Creates the convex hull of the child geometry.",
+        "manual": "Transformations#hull",
+        "availability": "both",
+        "parameters": "",
+        "description": "Wraps all children in the smallest convex region or solid that contains them. For a straight extrusion, computing the hull in 2D first can reduce rendering work.",
+        "usage": ["hull() { circle(3); translate([12, 0]) circle(5); }"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "import",
+        "synopsis": "Loads external geometry into the model.",
+        "manual": "Importing_Geometry#import",
+        "availability": "2021.01",
+        "parameters": "file, convexity, layer",
+        "description": "Loads geometry from a file relative to the source document or a search path. Use a 2D source such as SVG for extrusion and a mesh such as STL for a solid model.",
+        "usage": [
+            "import(\"part.stl\");",
+            "linear_extrude(height=2) import(\"outline.svg\");"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "import",
+        "synopsis": "Loads external geometry into the model.",
+        "manual": "Importing_Geometry#import",
+        "availability": "nightly",
+        "parameters": "file, convexity, layer",
+        "named": "center, id",
+        "description": "Loads geometry from a file relative to the source document or a search path. Use a 2D source such as SVG for extrusion and a mesh such as STL for a solid model.",
+        "usage": [
+            "import(\"part.stl\");",
+            "linear_extrude(height=2) import(\"outline.svg\");",
+            "import(\"drawing.svg\", center=true);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "intersection",
+        "synopsis": "Keeps the geometry shared by all children.",
+        "manual": "CSG_Modelling#intersection",
+        "availability": "both",
+        "parameters": "",
+        "description": "Keeps only the region shared by every child. Combine shapes of the same dimension to clip a profile or trim a solid.",
+        "usage": ["intersection() { cube(12, center=true); sphere(7); }"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "linear_extrude",
+        "synopsis": "Extrudes a 2D shape into a solid, with optional twist and scaling.",
+        "manual": "Using_the_2D_Subsystem#Linear_Extrude",
+        "availability": "2021.01",
+        "parameters": "height, center, convexity, twist, slices, scale",
+        "description": "Sweeps a 2D profile along the Z axis. Twist rotates the profile in degrees over the height, and scale changes the size of the far end. Increase slices for smoother twists.",
+        "usage": [
+            "linear_extrude(height=8) square([4, 6]);",
+            "linear_extrude(height=20, twist=90, slices=30) square(5, center=true);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "linear_extrude",
+        "synopsis": "Extrudes a 2D shape into a solid, with optional twist and scaling.",
+        "manual": "Using_the_2D_Subsystem#Linear_Extrude",
+        "availability": "nightly",
+        "parameters": "height, center, convexity, twist, slices, scale",
+        "named": "v, segments, h",
+        "description": "Sweeps a 2D profile along the Z axis. Twist rotates the profile in degrees over the height, and scale changes the size of the far end. Increase slices for smoother twists.",
+        "usage": [
+            "linear_extrude(height=8) square([4, 6]);",
+            "linear_extrude(height=20, twist=90, slices=30) square(5, center=true);",
+            "linear_extrude(height=10, v=[1, 0, 2]) square(3);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "minkowski",
+        "synopsis": "Computes the Minkowski sum of the children.",
+        "manual": "Transformations#minkowski",
+        "availability": "both",
+        "parameters": "",
+        "description": "Combines each point of one child with every point of the other by vector addition. A sphere can round a solid, but its radius also increases the outer dimensions. Detailed children can be expensive to process.",
+        "usage": ["minkowski() { cube(6); sphere(1, $fn=16); }"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "mirror",
+        "synopsis": "Reflects the children across the plane perpendicular to the given vector.",
+        "manual": "Transformations#mirror",
+        "availability": "both",
+        "parameters": "v",
+        "description": "Reflects children across a plane passing through the origin. The vector is perpendicular to that plane. For example, a vector along X reverses the X coordinates.",
+        "usage": ["mirror([1, 0, 0]) translate([5, 0, 0]) cube(2);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "multmatrix",
+        "synopsis": "Applies a transformation matrix to the children.",
+        "manual": "Transformations#multmatrix",
+        "availability": "both",
+        "parameters": "m",
+        "description": "Applies an affine transformation to the children. The first three columns specify the linear transformation and the fourth specifies translation. A 3 by 4 matrix can omit the final homogeneous row.",
+        "usage": ["multmatrix([[1,0,0,5], [0,1,0,0], [0,0,1,2]]) cube(4);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "offset",
+        "synopsis": "Expands or contracts the outline of a 2D shape.",
+        "manual": "Transformations#offset",
+        "availability": "both",
+        "parameters": "r",
+        "named": "delta, chamfer",
+        "description": "Moves the edges of a 2D shape outward for a positive distance or inward for a negative distance. Use r for rounded offsets or delta for straight edges, optionally with chamfered corners.",
+        "usage": [
+            "offset(r=2) square(10);",
+            "offset(delta=-1, chamfer=true) square(10);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "polygon",
+        "synopsis": "Creates a 2D polygon from points and optional paths.",
+        "manual": "Using_the_2D_Subsystem#polygon",
+        "availability": "both",
+        "parameters": "points, paths = undef, convexity = 1",
+        "description": "Connects XY points in order and closes the last edge automatically. Optional paths contain zero-based point indices and can describe an outer contour and holes.",
+        "usage": ["polygon([[0,0], [10,0], [5,8]]);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "polyhedron",
+        "synopsis": "Creates a 3D solid from vertices and faces.",
+        "manual": "Primitive_Solids#polyhedron",
+        "availability": "both",
+        "parameters": "points, faces, convexity = 1",
+        "description": "Defines a closed solid with XYZ points and lists of point indices for each face. Order each face clockwise as viewed from outside and ensure every edge belongs to exactly two faces.",
+        "usage": [
+            "polyhedron(points=[[0,0,0],[5,0,0],[0,5,0],[0,0,5]], faces=[[0,1,2],[0,3,1],[1,3,2],[2,3,0]]);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "projection",
+        "synopsis": "Projects 3D geometry onto the XY plane or takes a cross-section at Z = 0.",
+        "manual": "Using_the_2D_Subsystem#3D_to_2D_Projection",
+        "availability": "both",
+        "parameters": "cut = false",
+        "description": "Flattens a 3D shape onto the XY plane. With cut enabled only the cross-section at Z equal to zero remains, which is useful for making a 2D template.",
+        "usage": ["projection(cut=true) sphere(5);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "render",
+        "synopsis": "Evaluates child geometry fully, including during preview.",
+        "manual": "Other_Language_Features#Render",
+        "availability": "both",
+        "parameters": "convexity = 2",
+        "description": "Forces a subtree to be evaluated as geometry even during preview. This can simplify subsequent preview operations but may slow the initial evaluation. Convexity affects preview visibility.",
+        "usage": ["render(convexity=4) difference() { cube(8); sphere(4); }"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "resize",
+        "synopsis": "Scales the children to the requested dimensions.",
+        "manual": "Transformations#resize",
+        "availability": "both",
+        "parameters": "newsize, auto",
+        "description": "Scales geometry to the requested bounding dimensions. A zero leaves an axis unchanged unless auto scaling is enabled for that axis.",
+        "usage": [
+            "resize([20, 10, 5]) sphere(1);",
+            "resize([20, 0, 0], auto=true) sphere(1);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "rotate",
+        "synopsis": "Rotates child geometry by angles in degrees.",
+        "manual": "Transformations#rotate",
+        "availability": "both",
+        "parameters": "a, v",
+        "description": "A scalar angle rotates about Z unless an axis vector is given. A three-element vector applies rotations about X, then Y, then Z. All angles are in degrees.",
+        "usage": [
+            "rotate([0, 0, 45]) cube(8);",
+            "rotate(a=30, v=[1, 1, 0]) cube(8);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "rotate_extrude",
+        "synopsis": "Sweeps a 2D profile around the Z axis to create a solid.",
+        "manual": "Using_the_2D_Subsystem#Rotate_Extrude",
+        "availability": "2021.01",
+        "parameters": "angle = 360, convexity = 2",
+        "description": "Revolves a 2D profile around the Z axis. The profile's X coordinate sets the radius and its Y coordinate becomes height. Keep the profile on one side of the Y axis.",
+        "usage": ["rotate_extrude(angle=270) translate([8, 0]) circle(2);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "rotate_extrude",
+        "synopsis": "Sweeps a 2D profile around the Z axis to create a solid.",
+        "manual": "Using_the_2D_Subsystem#Rotate_Extrude",
+        "availability": "nightly",
+        "parameters": "angle = 360, convexity = 2",
+        "named": "start, a",
+        "description": "Revolves a 2D profile around the Z axis. The profile's X coordinate sets the radius and its Y coordinate becomes height. Keep the profile on one side of the Y axis.",
+        "usage": [
+            "rotate_extrude(angle=270) translate([8, 0]) circle(2);",
+            "rotate_extrude(angle=90, start=45) translate([10, 0]) square(2);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "scale",
+        "synopsis": "Scales child geometry along one or more axes.",
+        "manual": "Transformations#scale",
+        "availability": "both",
+        "parameters": "v",
+        "description": "Multiplies coordinates relative to the origin. Use a scalar for uniform scaling or a vector for independent factors. Moving a shape before scaling also scales its displacement.",
+        "usage": ["scale([2, 1, 0.5]) sphere(5);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "sphere",
+        "synopsis": "Creates a sphere from a radius or diameter.",
+        "manual": "Primitive_Solids#sphere",
+        "availability": "both",
+        "parameters": "r = 1",
+        "named": "d",
+        "description": "Creates a ball centered at the origin. Specify radius or diameter, then adjust $fa, $fs or $fn to control the polygonal approximation.",
+        "usage": ["sphere(r=5);", "sphere(d=10, $fn=48);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "square",
+        "synopsis": "Creates a 2D square or rectangle.",
+        "manual": "Using_the_2D_Subsystem#square",
+        "availability": "both",
+        "parameters": "size = 1, center = false",
+        "description": "Creates an axis-aligned 2D rectangle in the XY plane. A scalar makes both sides equal. A vector supplies width and height. Centering places the origin at the midpoint.",
+        "usage": ["square(8);", "square([20, 10], center=true);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "surface",
+        "synopsis": "Creates a height field from a data file or image.",
+        "manual": "Other_Language_Features#Surface",
+        "availability": "both",
+        "parameters": "file, center, invert, convexity",
+        "description": "Converts a grid of heights or a grayscale PNG into a solid height map. Centering affects the XY footprint. For PNG input, invert reverses the relationship between brightness and height.",
+        "usage": ["surface(file=\"terrain.png\", center=true);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "text",
+        "synopsis": "Creates 2D geometry from text in the selected font.",
+        "manual": "Text",
+        "availability": "2021.01",
+        "parameters": "text, size, font, halign, valign, spacing, direction, language, script",
+        "description": "Creates flat glyph outlines using an installed font. Horizontal and vertical alignment position the text relative to the origin. Extrude the result for raised or recessed lettering.",
+        "usage": [
+            "text(\"Wall\", size=8, halign=\"center\");",
+            "linear_extrude(height=1) text(\"A\");"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "text",
+        "synopsis": "Creates 2D geometry from text in the selected font.",
+        "manual": "Text",
+        "availability": "nightly",
+        "parameters": "text, size, font, halign, valign, spacing, direction, language, script",
+        "named": "em",
+        "description": "Creates flat glyph outlines using an installed font. Horizontal and vertical alignment position the text relative to the origin. Extrude the result for raised or recessed lettering.",
+        "usage": [
+            "text(\"Wall\", size=8, halign=\"center\");",
+            "linear_extrude(height=1) text(\"A\");",
+            "text(\"Tile\", em=10);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "translate",
+        "synopsis": "Moves child geometry by the given vector.",
+        "manual": "Transformations#translate",
+        "availability": "both",
+        "parameters": "v",
+        "description": "Adds the specified displacement to each child coordinate. Use two components for 2D geometry and three for 3D geometry. The dimensions of the child stay the same.",
+        "usage": ["translate([10, 0, 5]) cube(3);"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "union",
+        "synopsis": "Combines the children into one geometry.",
+        "manual": "CSG_Modelling#union",
+        "availability": "both",
+        "parameters": "",
+        "description": "Combines child shapes into one result. Group several objects this way when they must act as the first child of a difference or as one operand of another operation.",
+        "usage": ["union() { cube(6); translate([5, 0, 0]) cube(3); }"],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "fill",
+        "synopsis": "Fills enclosed holes in child geometry.",
+        "manual": "",
+        "availability": "nightly",
+        "parameters": "",
+        "description": "Removes enclosed holes in 2D geometry while preserving the outer contours. Unlike hull(), it retains concave portions of the outer boundary.",
+        "usage": [
+            "fill() difference() { square(10, center=true); circle(2); }"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "module",
+        "name": "roof",
+        "synopsis": "Creates a roof over a 2D footprint.",
+        "manual": "",
+        "availability": "roof",
+        "parameters": "method = \"voronoi\"",
+        "named": "convexity=1",
+        "description": "Builds a sloped solid from a 2D footprint. The method selects the roof construction algorithm. Enable the experimental roof feature in OpenSCAD before using this module.",
+        "usage": ["roof(method=\"voronoi\") square([12, 8]);"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "abs",
+        "synopsis": "Returns the absolute value of a number.",
+        "manual": "Mathematical_Functions#abs",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Returns the distance of a number from zero. This is useful for comparing coordinates or measuring the difference between two values without regard to direction.",
+        "usage": ["echo(abs(-7));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "acos",
+        "synopsis": "Returns the inverse cosine in degrees.",
+        "manual": "Mathematical_Functions#acos",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Returns the angle in degrees whose cosine is x. The input must be between -1 and 1 and the result lies between 0 and 180 degrees.",
+        "usage": ["echo(acos(0.5));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "asin",
+        "synopsis": "Returns the inverse sine in degrees.",
+        "manual": "Mathematical_Functions#asin",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Returns the angle in degrees whose sine is x. The input must be between -1 and 1 and the result lies between -90 and 90 degrees.",
+        "usage": ["echo(asin(0.5));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "assert",
+        "synopsis": "Stops evaluation with an error if the condition is false.",
+        "manual": "Other_Language_Features#assert",
+        "availability": "both",
+        "parameters": "condition, message",
+        "description": "Validates a condition before returning the following expression. Supply a message to explain which constraint failed when a function receives an invalid argument.",
+        "usage": [
+            "function radius(d) = assert(d > 0, \"Invalid diameter\") d/2;"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "atan",
+        "synopsis": "Returns the inverse tangent in degrees.",
+        "manual": "Mathematical_Functions#atan",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Converts a slope into an angle in degrees between -90 and 90. Use atan2 when the signs of the two components must determine the quadrant.",
+        "usage": ["echo(atan(1));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "atan2",
+        "synopsis": "Returns the angle in degrees from the positive X axis to the point (x, y).",
+        "manual": "Mathematical_Functions#atan2",
+        "availability": "both",
+        "parameters": "y, x",
+        "description": "Computes the direction of a vector in degrees relative to positive X. Pass the Y component first. Keeping both signs distinguishes opposite quadrants.",
+        "usage": ["echo(atan2(1, -1));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "ceil",
+        "synopsis": "Rounds up to the nearest integer.",
+        "manual": "Mathematical_Functions#ceil",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Rounds toward positive infinity. This is useful for finding how many whole pieces are needed to cover a length, even when the last piece is only partially used.",
+        "usage": ["echo(ceil(25/6));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "chr",
+        "synopsis": "Converts Unicode code points to a string.",
+        "manual": "String_Functions#chr",
+        "availability": "both",
+        "parameters": "value",
+        "description": "Converts Unicode code points to a string. Supply individual numbers or a list to build text containing symbols that are inconvenient to type.",
+        "usage": ["echo(chr(176));", "echo(chr([65, 66, 67]));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "concat",
+        "synopsis": "Concatenates values and lists into a single list.",
+        "manual": "Mathematical_Functions#concat",
+        "availability": "both",
+        "parameters": "...",
+        "description": "Joins values and lists in order into a new list. Each list contributes its elements directly, while nested lists inside it retain their structure.",
+        "usage": ["echo(concat([1, 2], [3, 4]));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "cos",
+        "synopsis": "Returns the cosine of an angle in degrees.",
+        "manual": "Mathematical_Functions#cos",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Uses an angle in degrees. Multiply the result by a radius to obtain the X coordinate of a point on a circle centered at the origin.",
+        "usage": ["echo(10*cos(60));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "cross",
+        "synopsis": "Computes the cross product of two vectors.",
+        "manual": "Mathematical_Functions#cross",
+        "availability": "both",
+        "parameters": "a, b",
+        "description": "For two three-component vectors the result is a perpendicular vector whose direction follows the right-hand rule. Two two-component vectors yield a signed scalar.",
+        "usage": ["echo(cross([1,0,0], [0,1,0]));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "dxf_cross",
+        "synopsis": "Reads two intersecting lines from a DXF file and returns their intersection.",
+        "manual": "DXF_Import",
+        "availability": "both",
+        "parameters": "file, layer, origin, scale",
+        "description": "Reads two intersecting lines from the specified DXF layer and returns their intersection as a point. Optional origin and scale values transform the drawing coordinates.",
+        "usage": ["echo(dxf_cross(file=\"layout.dxf\", layer=\"axes\"));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "dxf_dim",
+        "synopsis": "Reads a named dimension from a DXF file.",
+        "manual": "DXF_Import",
+        "availability": "both",
+        "parameters": "file, layer, name, origin, scale",
+        "description": "Looks up a dimension in a DXF drawing. Specify its layer and name to select the measurement that should drive a model parameter.",
+        "usage": [
+            "echo(dxf_dim(file=\"layout.dxf\", layer=\"dimensions\", name=\"width\"));"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "echo",
+        "synopsis": "Writes the supplied values to the OpenSCAD console. Use it to inspect values while debugging a model or expression.",
+        "manual": "Other_Language_Features#Echo_Statements",
+        "availability": "both",
+        "parameters": "...",
+        "description": "Prints intermediate values and returns the expression that follows the call. Insert it into a function to inspect an argument without changing the calculated result.",
+        "usage": ["function twice(x) = echo(input=x) 2*x;"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "exp",
+        "synopsis": "Returns e raised to the given power.",
+        "manual": "Mathematical_Functions#exp",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Raises Euler's number to the given power. This is the inverse of ln() for positive inputs to the logarithm.",
+        "usage": ["echo(exp(1));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "floor",
+        "synopsis": "Rounds down to the nearest integer.",
+        "manual": "Mathematical_Functions#floor",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Rounds toward negative infinity. For a positive length divided by a pitch, the result counts how many complete intervals fit.",
+        "usage": ["echo(floor(25/6));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "is_bool",
+        "synopsis": "Tests whether the value is a Boolean.",
+        "manual": "Type_Test_Functions#is_bool",
+        "availability": "both",
+        "parameters": "value",
+        "description": "Checks the value's type. Only true and false qualify, even though numbers such as 0 and 1 can also be used in conditions.",
+        "usage": ["echo(is_bool(false));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "is_function",
+        "synopsis": "Tests whether the value is a function.",
+        "manual": "Type_Test_Functions#is_function",
+        "availability": "both",
+        "parameters": "value",
+        "description": "Tests whether a value can be called as a function. Use it to validate a callback passed to another function or module.",
+        "usage": ["echo(is_function(function(x) x*x));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "is_list",
+        "synopsis": "Tests whether the value is a list.",
+        "manual": "Type_Test_Functions#is_list",
+        "availability": "both",
+        "parameters": "value",
+        "description": "Checks whether the argument is a list, including an empty list. A range or string is a distinct type even though it can also supply values for iteration or indexing.",
+        "usage": ["echo(is_list([1, 2, 3]));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "is_num",
+        "synopsis": "Tests whether the value is a number.",
+        "manual": "Type_Test_Functions#is_num",
+        "availability": "both",
+        "parameters": "value",
+        "description": "Checks whether the argument is numeric. Strings containing digits do not count as numbers, so this can distinguish a dimension from a text label.",
+        "usage": ["echo(is_num(12.5));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "is_string",
+        "synopsis": "Tests whether the value is a string.",
+        "manual": "Type_Test_Functions#is_string",
+        "availability": "both",
+        "parameters": "value",
+        "description": "Tests for a string value, including an empty string. Use it before treating a parameter as text or a file path.",
+        "usage": ["echo(is_string(\"tile\"));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "is_undef",
+        "synopsis": "Tests whether the value is undefined.",
+        "manual": "Type_Test_Functions#is_undef",
+        "availability": "both",
+        "parameters": "value",
+        "description": "Checks whether a value is undefined. It can check an unbound variable without producing the usual unknown-variable warning, making it useful for optional parameters.",
+        "usage": ["function depth(d) = is_undef(d) ? 2 : d;"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "len",
+        "synopsis": "Returns the length of a string or list.",
+        "manual": "Mathematical_Functions#len",
+        "availability": "both",
+        "parameters": "value",
+        "description": "Counts the elements of a list or the characters in a string. For a nonempty list, subtract one to get the last valid index.",
+        "usage": ["echo(len([4, 8, 12]));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "ln",
+        "synopsis": "Returns the natural logarithm.",
+        "manual": "Mathematical_Functions#ln",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Computes the logarithm to base e. Use a positive input for a finite real result. For another base b, divide ln(x) by ln(b).",
+        "usage": ["echo(ln(exp(2)));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "log",
+        "synopsis": "Returns the base-10 logarithm.",
+        "manual": "Mathematical_Functions#log",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Computes the base-10 logarithm of a positive value. The result is the exponent to which ten must be raised to obtain that value.",
+        "usage": ["echo(log(1000));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "lookup",
+        "synopsis": "Looks up a value in a table, interpolating between neighboring entries.",
+        "manual": "Mathematical_Functions#lookup",
+        "availability": "both",
+        "parameters": "key, table",
+        "description": "Reads a table of key and value pairs and interpolates linearly between neighboring keys. A key outside the table uses the nearest endpoint value.",
+        "usage": ["echo(lookup(5, [[0, 0], [10, 20]]));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "max",
+        "synopsis": "Returns the largest supplied value.",
+        "manual": "Mathematical_Functions#max",
+        "availability": "both",
+        "parameters": "...",
+        "description": "Returns the greatest value from a list or a sequence of arguments. Use it to enforce a lower bound on a calculated dimension.",
+        "usage": ["echo(max([3, 8, 2]));", "echo(max(0.8, 0.5));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "min",
+        "synopsis": "Returns the smallest supplied value.",
+        "manual": "Mathematical_Functions#min",
+        "availability": "both",
+        "parameters": "...",
+        "description": "Returns the smallest value from a list or a sequence of arguments. Use it to limit a rounding radius to the space available.",
+        "usage": ["echo(min([3, 8, 2]));", "echo(min(5, 3));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "norm",
+        "synopsis": "Returns the Euclidean length of a vector.",
+        "manual": "Mathematical_Functions#norm",
+        "availability": "both",
+        "parameters": "v",
+        "description": "Computes the Euclidean length of a numeric vector. Subtract two point vectors first to find the distance between them.",
+        "usage": ["echo(norm([3, 4]));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "ord",
+        "synopsis": "Returns the Unicode code point of the first character.",
+        "manual": "String_Functions#ord",
+        "availability": "both",
+        "parameters": "character",
+        "description": "Returns the Unicode code point of the first character of a string. The result can be passed to chr() to reconstruct that character.",
+        "usage": ["echo(ord(\"A\"));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "parent_module",
+        "synopsis": "Returns the name of a module in the current call stack.",
+        "manual": "Other_Language_Features#parent_module.28n.29_and_.24parent_modules",
+        "availability": "both",
+        "parameters": "index",
+        "description": "Looks up a module name by its position in the call stack. Index zero denotes the current module and index one denotes its caller when present.",
+        "usage": ["module report() { echo(parent_module(0)); } report();"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "pow",
+        "synopsis": "Raises the base to the given exponent.",
+        "manual": "Mathematical_Functions#pow",
+        "availability": "both",
+        "parameters": "base, exponent",
+        "description": "Raises the base to the specified exponent. A negative exponent takes the reciprocal of the corresponding positive power.",
+        "usage": ["echo(pow(2, 5));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "rands",
+        "synopsis": "Returns a list of random numbers within the specified bounds, with an optional seed.",
+        "manual": "Mathematical_Functions#rands",
+        "availability": "both",
+        "parameters": "min_value, max_value, value_count, seed_value",
+        "description": "Generates a list of random numbers between the supplied bounds. Pass a seed to reproduce a sequence, or index the returned list to extract one value.",
+        "usage": ["echo(rands(0, 10, 3, 42));", "echo(rands(0, 1, 1)[0]);"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "round",
+        "synopsis": "Rounds to the nearest integer.",
+        "manual": "Mathematical_Functions#round",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Returns the nearest integer. To snap a dimension to a grid, divide it by the grid spacing, round, then multiply by the spacing.",
+        "usage": ["echo(round(12.34 / 0.5) * 0.5);"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "search",
+        "synopsis": "Finds the indices of matching entries in a string or list.",
+        "manual": "Other_Language_Features#Search",
+        "availability": "both",
+        "parameters": "match, table, num_returns_per_match, index_col_num",
+        "description": "Finds matching positions in a string or table. The third argument limits matches per search value, with zero requesting all matches. The fourth selects a table column.",
+        "usage": ["echo(search(\"a\", \"banana\", 0));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "sign",
+        "synopsis": "Returns -1, 0, or 1 according to the sign of the number.",
+        "manual": "Mathematical_Functions#sign",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Returns -1 for negative numbers, 0 for zero and 1 for positive numbers. Use the result to retain direction while replacing a displacement's magnitude.",
+        "usage": ["echo(sign(-4));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "sin",
+        "synopsis": "Returns the sine of an angle in degrees.",
+        "manual": "Mathematical_Functions#sin",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Uses degrees rather than radians. Multiply the result by a radius to get the Y coordinate of a point on a circle centered at the origin.",
+        "usage": ["echo(10*sin(30));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "sqrt",
+        "synopsis": "Returns the square root.",
+        "manual": "Mathematical_Functions#sqrt",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Computes the nonnegative square root of a number. For a right triangle, apply it to the sum of the squared leg lengths to find the hypotenuse.",
+        "usage": ["echo(sqrt(3*3 + 4*4));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "str",
+        "synopsis": "Converts the supplied values to strings and concatenates them.",
+        "manual": "String_Functions#str",
+        "availability": "both",
+        "parameters": "...",
+        "description": "Converts its arguments to text and joins them without inserting separators. Include spaces or punctuation explicitly when building labels.",
+        "usage": ["echo(str(\"Width \", 25, \" mm\"));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "tan",
+        "synopsis": "Returns the tangent of an angle in degrees.",
+        "manual": "Mathematical_Functions#tan",
+        "availability": "both",
+        "parameters": "x",
+        "description": "Returns the ratio of sine to cosine for an angle in degrees. Multiply by the horizontal run to calculate the rise of a slope. Avoid angles where cosine is zero.",
+        "usage": ["echo(10*tan(45));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "version",
+        "synopsis": "Returns the OpenSCAD version as a list.",
+        "manual": "Other_Language_Features#OpenSCAD_Version",
+        "availability": "both",
+        "parameters": "",
+        "description": "Returns a list of numeric version components for the running OpenSCAD executable. Index the list to inspect individual components.",
+        "usage": ["echo(version());", "echo(version()[0]);"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "version_num",
+        "synopsis": "Returns the OpenSCAD version as a number.",
+        "manual": "Other_Language_Features#OpenSCAD_Version",
+        "availability": "both",
+        "parameters": "",
+        "description": "Encodes the running OpenSCAD version as a number for comparisons. Use it to check a minimum version before evaluating code that depends on newer features.",
+        "usage": ["echo(version_num() >= 20210100);"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "textmetrics",
+        "synopsis": "Returns size and positioning metrics for a string of text.",
+        "manual": "Text",
+        "availability": "nightly",
+        "parameters": "text, size, font",
+        "named": "direction, language, script, halign, valign, spacing, em",
+        "description": "Measures a string using the same layout choices as text(). Read the returned size, position or advance to align neighboring labels without generating geometry.",
+        "usage": ["echo(textmetrics(\"Tile\", size=8).size);"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "fontmetrics",
+        "synopsis": "Returns metrics for the selected font.",
+        "manual": "Text",
+        "availability": "nightly",
+        "parameters": "size, font, em",
+        "description": "Reports measurements for the chosen font and size independently of a particular string. Use these metrics to establish consistent line spacing across labels.",
+        "usage": ["echo(fontmetrics(size=8));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "fragments",
+        "synopsis": "Returns the number of segments used to approximate a circle.",
+        "manual": "Other_Language_Features",
+        "availability": "nightly",
+        "parameters": "r = 1",
+        "named": "d",
+        "description": "Computes the segment count for a circle using the current $fn, $fa and $fs settings. Use this to align custom polygon samples with a circular primitive.",
+        "usage": ["echo(fragments(r=10));"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "object",
+        "synopsis": "Creates an object from named values.",
+        "manual": "Other_Language_Features",
+        "availability": "nightly",
+        "parameters": "...",
+        "description": "Builds a value from named fields. Read fields using dot notation to group related settings and pass them together to a function or module.",
+        "usage": ["tile = object(width=50, height=5); echo(tile.width);"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "import",
+        "synopsis": "Reads data from a file and returns it as a value.",
+        "manual": "Importing_Geometry#import",
+        "availability": "nightly",
+        "parameters": "file",
+        "named": "type",
+        "description": "Reads data into an expression instead of generating geometry. Select the data format using the file extension or the type parameter.",
+        "usage": ["data = import(\"settings.json\"); echo(data);"],
+        "deprecated": false
+    },
+    {
+        "kind": "function",
+        "name": "is_object",
+        "synopsis": "Returns true if the value is an object.",
+        "manual": "Type_Test_Functions",
+        "availability": "nightly",
+        "parameters": "value",
+        "description": "Tests whether the supplied value is an object. Use it to distinguish a structured set of named fields from a list or a simple scalar.",
+        "usage": ["echo(is_object(object(width=10)));"],
+        "deprecated": false
+    },
+    {
+        "kind": "variable",
+        "name": "$fn",
+        "synopsis": "Sets the number of fragments for a full circle. A positive value overrides $fa and $fs.",
+        "manual": "Other_Language_Features",
+        "availability": "both",
+        "description": "A positive value requests a fixed number of segments for a full circle. Set it to zero to let $fa and $fs control resolution. Higher counts make curves smoother and increase mesh size.",
+        "usage": ["circle(r=10, $fn=6);", "sphere(r=10, $fn=48);"],
+        "deprecated": false
+    },
+    {
+        "kind": "variable",
+        "name": "$fa",
+        "synopsis": "Minimum angle in degrees used to subdivide a circle when $fn is zero.",
+        "manual": "Other_Language_Features",
+        "availability": "both",
+        "description": "Sets the angular limit used to compute a circle's segment count. Lower values allow finer angular steps, subject to $fs. A positive $fn overrides both settings.",
+        "usage": ["circle(r=20, $fa=3, $fs=0.5);"],
+        "deprecated": false
+    },
+    {
+        "kind": "variable",
+        "name": "$fs",
+        "synopsis": "Minimum fragment size used to subdivide a circle when $fn is zero.",
+        "manual": "Other_Language_Features",
+        "availability": "both",
+        "description": "Sets the fragment length used to compute resolution from a circle's circumference. Smaller values allow shorter edges, subject to $fa. A positive $fn takes precedence.",
+        "usage": ["circle(r=5, $fs=0.25, $fa=2);"],
+        "deprecated": false
+    },
+    {
+        "kind": "variable",
+        "name": "$t",
+        "synopsis": "Current normalized animation time, from zero up to but excluding one.",
+        "manual": "Other_Language_Features",
+        "availability": "both",
+        "description": "OpenSCAD updates this value during animation. Multiply it by 360 to rotate an object through a full turn over an animation cycle.",
+        "usage": ["rotate([0, 0, 360*$t]) cube([8, 2, 2]);"],
+        "deprecated": false
+    },
+    {
+        "kind": "variable",
+        "name": "$vpr",
+        "synopsis": "Viewport rotation angles in degrees, as [x, y, z].",
+        "manual": "Other_Language_Features",
+        "availability": "both",
+        "description": "Provides the viewport rotation as three angles in degrees. Read the vector to inspect the current orientation, or assign it at the top level to set the initial view.",
+        "usage": ["$vpr = [60, 0, 45]; cube(10);"],
+        "deprecated": false
+    },
+    {
+        "kind": "variable",
+        "name": "$vpt",
+        "synopsis": "Viewport translation as [x, y, z].",
+        "manual": "Other_Language_Features",
+        "availability": "both",
+        "description": "Controls the translation of the 3D view. A top-level assignment changes the framing of the preview without changing the coordinates of exported geometry.",
+        "usage": ["$vpt = [5, 5, 0]; cube(10);"],
+        "deprecated": false
+    },
+    {
+        "kind": "variable",
+        "name": "$vpd",
+        "synopsis": "Distance from the camera to the viewport center.",
+        "manual": "Other_Language_Features",
+        "availability": "both",
+        "description": "Sets the camera distance used by the viewport. Change it at the top level to adjust how much of the scene is visible without scaling the model.",
+        "usage": ["$vpd = 100; cube(10);"],
+        "deprecated": false
+    },
+    {
+        "kind": "variable",
+        "name": "$vpf",
+        "synopsis": "Vertical field of view in degrees.",
+        "manual": "Other_Language_Features",
+        "availability": "both",
+        "description": "Controls the camera's field of view in degrees. A larger angle shows more of the scene at a fixed camera distance in perspective mode.",
+        "usage": ["$vpf = 35; cube(10);"],
+        "deprecated": false
+    },
+    {
+        "kind": "variable",
+        "name": "$children",
+        "synopsis": "Number of child statements passed to the current module.",
+        "manual": "User-Defined_Functions_and_Modules#Children",
+        "availability": "both",
+        "description": "Counts the direct child statements supplied to the current module. Check the count before selecting a child by index or iterating through the supplied shapes.",
+        "usage": [
+            "module first() { if ($children > 0) children(0); } first() cube(3);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "variable",
+        "name": "$preview",
+        "synopsis": "True during preview. Use it to select a faster approximation while editing.",
+        "manual": "Other_Language_Features",
+        "availability": "both",
+        "description": "Use this flag to choose less expensive geometry for interactive preview and higher detail for a full render. Its value depends on the evaluation mode.",
+        "usage": ["sphere(r=10, $fn=$preview ? 24 : 96);"],
+        "deprecated": false
+    },
+    {
+        "kind": "variable",
+        "name": "$parent_modules",
+        "synopsis": "Number of modules on the current module call stack.",
+        "manual": "User-Defined_Functions_and_Modules",
+        "availability": "both",
+        "description": "Counts entries in the module call stack, including the current module. Use the count to keep indices passed to parent_module() in bounds.",
+        "usage": ["module trace() { echo($parent_modules); } trace();"],
+        "deprecated": false
+    },
+    {
+        "kind": "constant",
+        "name": "PI",
+        "synopsis": "The ratio of a circle’s circumference to its diameter, approximately 3.141593.",
+        "manual": "Mathematical_Functions",
+        "availability": "both",
+        "description": "Use this constant for circular measurements or to convert between degrees and radians. OpenSCAD trigonometric functions expect angles in degrees.",
+        "usage": ["echo(2*PI*10);", "echo(90*PI/180);"],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "include",
+        "synopsis": "Inserts another file here, including its assignments, functions, modules and top-level geometry.",
+        "manual": "Include_Statement",
+        "availability": "both",
+        "description": "Evaluates the referenced file as part of the current source. Its assignments and top-level geometry take effect alongside its module and function declarations. Use angle brackets around the path.",
+        "usage": ["include <library.scad>"],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "use",
+        "synopsis": "Imports functions and modules without importing top-level variables or producing top-level geometry.",
+        "manual": "Include_Statement",
+        "availability": "both",
+        "description": "Exposes the referenced file's modules and functions without running its top-level geometry or importing its variables into the caller. Place the directive at file scope.",
+        "usage": ["use <library.scad>"],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "module",
+        "synopsis": "Declares a reusable block of geometry or transformations.",
+        "manual": "User-Defined_Functions_and_Modules#Modules",
+        "availability": "both",
+        "description": "Defines a reusable geometry operation with optional parameters and child statements. Call it as a statement and use children() inside the body to operate on supplied shapes.",
+        "usage": ["module tile(side=10) { cube([side, side, 2]); } tile();"],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "function",
+        "synopsis": "Declares a function that returns a value, or introduces a function literal.",
+        "manual": "User-Defined_Functions_and_Modules#Functions",
+        "availability": "both",
+        "description": "Defines a named expression that returns a value. A function literal can also be assigned to a variable and passed to another function.",
+        "usage": [
+            "function double(x) = x*2; echo(double(3));",
+            "double = function(x) x*2; echo(double(3));"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "for",
+        "synopsis": "Iterates over a range or list to generate geometry or values.",
+        "manual": "Conditional_and_Iterator_Functions#For_loop",
+        "availability": "both",
+        "description": "Iterates over lists or ranges. In a module statement each iteration contributes geometry. Inside a list comprehension each iteration produces a value.",
+        "usage": [
+            "for (i=[0:3]) translate([i*5, 0, 0]) cube(3);",
+            "echo([for (i=[1:3]) i*i]);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "intersection_for",
+        "synopsis": "Intersects the geometry generated by successive loop iterations.",
+        "manual": "Conditional_and_Iterator_Functions#Intersection_For_Loop",
+        "availability": "both",
+        "description": "Evaluates the child geometry for each iteration and retains only the region common to all results. This is useful for intersecting a variable number of transformed copies.",
+        "usage": [
+            "intersection_for (a=[0, 45]) rotate([0, 0, a]) cube(10, center=true);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "if",
+        "synopsis": "Evaluates the following branch when its condition is true.",
+        "manual": "Conditional_and_Iterator_Functions#If_Statement",
+        "availability": "both",
+        "description": "Uses a condition to select which child statement to evaluate. In a list comprehension it can filter elements. Use the ternary operator to select between values in a general expression.",
+        "usage": [
+            "if ($preview) cube(5);",
+            "echo([for (i=[0:5]) if (i%2 == 0) i]);"
+        ],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "else",
+        "synopsis": "Selects the alternative branch when the preceding condition is false.",
+        "manual": "",
+        "availability": "both",
+        "description": "Supplies the alternative branch of an if statement. Use braces to make the intended pairing clear when nesting conditions or grouping several shapes.",
+        "usage": ["if ($preview) cube(5); else sphere(3);"],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "let",
+        "synopsis": "Binds local names for the following expression or statement.",
+        "manual": "Mathematical_Functions#let",
+        "availability": "both",
+        "description": "Introduces names for a child statement or expression. Bindings are evaluated in order, so a later value can use an earlier binding in the same list.",
+        "usage": ["echo(let(r=5, d=2*r) d);", "let(side=10) cube(side);"],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "each",
+        "synopsis": "Expands a list or range into individual elements in a list comprehension.",
+        "manual": "",
+        "availability": "both",
+        "description": "Inserts the elements of a sequence individually into a list comprehension. Use it to flatten one level when a loop produces several values per iteration.",
+        "usage": ["echo([for (i=[1:3]) each [i, -i]]);"],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "true",
+        "synopsis": "Boolean true.",
+        "manual": "",
+        "availability": "both",
+        "description": "The Boolean value that selects the first branch of a condition. It is often used for named switches such as center on cubes and cylinders.",
+        "usage": ["cube(5, center=true);"],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "false",
+        "synopsis": "Boolean false.",
+        "manual": "",
+        "availability": "both",
+        "description": "The Boolean value that selects the alternative branch of a condition. Pass it explicitly when a switch should remain disabled regardless of an enclosing variable.",
+        "usage": ["cylinder(h=5, r=2, center=false);"],
+        "deprecated": false
+    },
+    {
+        "kind": "keyword",
+        "name": "undef",
+        "synopsis": "The undefined value. Use is_undef() to test for it.",
+        "manual": "General#The_Undefined_Value",
+        "availability": "both",
+        "description": "Represents a missing or undefined value. An omitted parameter without a default receives undef. Use is_undef() to distinguish it from zero, false or an empty list.",
+        "usage": [
+            "function size_or_default(s=undef) = is_undef(s) ? 10 : s; echo(size_or_default());"
+        ],
+        "deprecated": false
+    }
+]

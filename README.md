@@ -87,6 +87,12 @@ You can also set a naming scheme to automatically name exported files. See [Auto
 
 ![openscad-export](media/screenshots/openscad-export.gif)
 
+## Built-in hover
+
+Hover over a built-in such as `cube()`, `sin()`, `$fn`, or `include` to see its syntax, description, and documentation link. Local declarations and imported symbols take precedence. Named-only arguments appear below the signature.
+
+The `openscad.targetVersion` setting defaults to `2021.01`. Select `nightly` for snapshot features such as `object()` and `is_object()`. The Nightly catalog targets 2026.11.30. Add `roof` to `openscad.experimentalFeatures` to show its experimental hover. These settings do not change the preview executable or enable features in OpenSCAD.
+
 ## Built-in Cheatsheet
 
 Launch the built-in OpenSCAD cheatsheet with the command `Open OpenSCAD Cheatsheet` or with the button in the status bar!

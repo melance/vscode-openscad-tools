@@ -227,6 +227,21 @@
         "configuration": {
             "title": "OpenSCAD",
             "properties": {
+                "openscad.targetVersion": {
+                    "type": "string",
+                    "enum": ["2021.01", "nightly"],
+                    "default": "2021.01",
+                    "scope": "resource",
+                    "description": "OpenSCAD language version for built-in hovers. Independent of the preview executable."
+                },
+                "openscad.experimentalFeatures": {
+                    "type": "array",
+                    "items": { "type": "string", "enum": ["roof"] },
+                    "uniqueItems": true,
+                    "default": [],
+                    "scope": "resource",
+                    "description": "Experimental built-ins to document when the Nightly target is selected."
+                },
                 "openscad.launchPath": {
                     "type": "string",
                     "default": "",

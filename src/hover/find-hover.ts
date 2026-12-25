@@ -10,6 +10,8 @@ import {
     toSourceRange,
 } from 'openscad-language-core';
 
+import { builtinHover, type BuiltinOptions } from './builtin-hover';
+
 interface LibraryDocument {
     result: ParseResult;
     text: string;
@@ -198,4 +200,17 @@ export async function findHover(
         const found = await inspect(file, true);
         if (found) return found;
     }
+}
+
+/** Built-ins are the last choice after lexical and library declarations. */
+export async function findEditorHover(
+    filename: string,
+    result: ParseResult,
+    offset: number,
+    access: LibraryAccess,
+    options: BuiltinOptions = {}
+) {
+    const declaration = await findHover(filename, result, offset, access);
+    if (access.cancelled()) return;
+    return declaration ?? builtinHover(result, offset, options);
 }

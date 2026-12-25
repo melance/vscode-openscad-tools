@@ -3,7 +3,7 @@ import * as vscode from 'vscode';
 
 import { getParseResult } from '../language/parse-cache';
 import type { OpenscadExecutableManager } from '../preview/openscad-exe';
-import { findHover } from './find-hover';
+import { findEditorHover } from './find-hover';
 import { renderHover } from './render-hover';
 
 /** Read only the declaration directory's optional DocsGen settings. */
@@ -57,31 +57,52 @@ export class ScadHoverProvider implements vscode.HoverProvider {
         const result = getParseResult(document);
         const offset = document.offsetAt(position);
         const version = document.version;
-        const info = await findHover(document.fileName, result, offset, {
-            configuration: readConfiguration,
-            location: (file, line, column) =>
-                vscode.Uri.file(file)
-                    .with({ fragment: 'L' + line + ',' + column })
-                    .toString(),
-            paths: () => this.manager.getLibraryPaths(),
-            cancelled: () =>
-                token.isCancellationRequested || version !== document.version,
-            async read(filename) {
-                let library: vscode.TextDocument;
-                try {
-                    library = await vscode.workspace.openTextDocument(
-                        vscode.Uri.file(filename)
-                    );
-                } catch {
-                    return undefined;
-                }
-                if (token.isCancellationRequested) return undefined;
-                return {
-                    result: getParseResult(library),
-                    text: library.getText(),
-                };
+        const settings = vscode.workspace.getConfiguration(
+            'openscad',
+            document.uri
+        );
+        const info = await findEditorHover(
+            document.fileName,
+            result,
+            offset,
+            {
+                configuration: readConfiguration,
+                location: (file, line, column) =>
+                    vscode.Uri.file(file)
+                        .with({ fragment: 'L' + line + ',' + column })
+                        .toString(),
+                paths: () => this.manager.getLibraryPaths(),
+                cancelled: () =>
+                    token.isCancellationRequested ||
+                    version !== document.version,
+                async read(filename) {
+                    let library: vscode.TextDocument;
+                    try {
+                        library = await vscode.workspace.openTextDocument(
+                            vscode.Uri.file(filename)
+                        );
+                    } catch {
+                        return undefined;
+                    }
+                    if (token.isCancellationRequested) return undefined;
+                    return {
+                        result: getParseResult(library),
+                        text: library.getText(),
+                    };
+                },
             },
-        });
+            {
+                target:
+                    settings.get<string>('targetVersion', '2021.01') ===
+                    'nightly'
+                        ? 'nightly'
+                        : '2021.01',
+                experimental: settings.get<string[]>(
+                    'experimentalFeatures',
+                    []
+                ),
+            }
+        );
 
         if (
             !info ||

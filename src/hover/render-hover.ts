@@ -2,6 +2,7 @@ import { basename } from 'node:path';
 import type { HoverInfo, SymbolScope } from 'openscad-language-core';
 import * as vscode from 'vscode';
 
+import type { BuiltinHover } from './builtin-hover';
 import { splitDocumentation } from './hover-documentation';
 
 /** Builds the qualified name prefix for an enclosing scope. */
@@ -47,10 +48,38 @@ function formatHeader(info: HoverInfo): string {
 }
 
 /** Renders language core hover information as Markdown. */
-export function renderHover(info: HoverInfo): vscode.MarkdownString {
+export function renderHover(
+    info: HoverInfo | BuiltinHover
+): vscode.MarkdownString {
     const markdown = new vscode.MarkdownString();
 
     markdown.isTrusted = false;
+
+    if ('builtin' in info) {
+        markdown.appendCodeblock(info.signature, 'scad');
+        markdown.appendMarkdown('\n\n');
+        if (info.deprecated) markdown.appendMarkdown('**Deprecated** · ');
+        markdown.appendText(info.synopsis);
+        markdown.appendMarkdown(
+            '\n\n[OpenSCAD ' +
+                info.availability +
+                ' · built-in ' +
+                info.kind +
+                '](<' +
+                info.url +
+                '>)'
+        );
+        markdown.appendMarkdown('\n\n**Description**\n\n');
+        markdown.appendText(info.description);
+        markdown.appendMarkdown('\n\n**Usage**\n\n');
+        markdown.appendCodeblock(info.usage.join('\n'), 'scad');
+
+        if (info.named) {
+            markdown.appendMarkdown('\n\n**Named arguments**\n\n');
+            markdown.appendCodeblock(info.named, 'scad');
+        }
+        return markdown;
+    }
 
     // Classification and declaration
     markdown.appendCodeblock(formatHeader(info), 'scad');
