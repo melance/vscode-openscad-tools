@@ -10,6 +10,7 @@ import {
     type BuiltinKind,
     type BuiltinTarget,
     catalog,
+    type Entry,
 } from '../builtins/catalog';
 
 export interface BuiltinOptions {
@@ -57,18 +58,29 @@ export function builtinHover(
         }
     }
 
-    const target = options.target ?? '2021.01';
-    const entry = catalog.find(
-        ({ kind: category, name: identifier, availability }) =>
-            category === kind &&
-            identifier === name &&
-            (availability === 'both' ||
-                availability === target ||
-                (availability === 'roof' &&
-                    target === 'nightly' &&
-                    options.experimental?.includes('roof')))
+    const entry = availableBuiltins(options).find(
+        (e) => e.kind === kind && e.name === name
     );
     if (!entry) return;
+    return {
+        ...describeBuiltin(entry, options),
+        range: toSourceRange(token.span),
+    };
+}
+export function availableBuiltins(options: BuiltinOptions) {
+    const target = options.target ?? '2021.01';
+    return catalog.filter(
+        ({ availability }) =>
+            availability === 'both' ||
+            availability === target ||
+            (availability === 'roof' &&
+                target === 'nightly' &&
+                options.experimental?.includes('roof'))
+    );
+}
+export function describeBuiltin(entry: Entry, options: BuiltinOptions) {
+    const target = options.target ?? '2021.01';
+    const { kind, name } = entry;
     const { synopsis, manual: page, availability, parameters, named } = entry;
     const signature =
         parameters === undefined
@@ -85,7 +97,7 @@ export function builtinHover(
         usage: entry.usage,
         deprecated: entry.deprecated,
         named,
-        range: toSourceRange(token.span),
+
         availability:
             version + (availability === 'roof' ? ' (experimental)' : ''),
         url: page

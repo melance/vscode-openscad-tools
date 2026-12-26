@@ -1113,7 +1113,7 @@
     {
         "kind": "constant",
         "name": "PI",
-        "synopsis": "The ratio of a circle’s circumference to its diameter, approximately 3.141593.",
+        "synopsis": "The ratio of a circle's circumference to its diameter, approximately 3.141593.",
         "manual": "Mathematical_Functions",
         "availability": "both",
         "description": "Use this constant for circular measurements or to convert between degrees and radians. OpenSCAD trigonometric functions expect angles in degrees.",

@@ -8,7 +8,7 @@ export type BuiltinTarget = '2021.01' | 'nightly';
 
 type Availability = BuiltinTarget | 'both' | 'roof';
 
-interface Entry {
+export interface Entry {
     readonly kind: BuiltinKind;
     readonly name: string;
     readonly synopsis: string;

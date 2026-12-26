@@ -24,7 +24,7 @@ function formatHeader(info: HoverInfo): string {
     switch (info.kind) {
         case 'variable':
         case 'parameter': {
-            return `(${info.kind}) ${prefix}${info.assignment ?? info.name}`;
+            return `(${info.customizer ? 'customizer' : info.kind}) ${prefix}${info.assignment ?? info.name}`;
         }
 
         case 'module':
@@ -49,14 +49,15 @@ function formatHeader(info: HoverInfo): string {
 
 /** Renders language core hover information as Markdown. */
 export function renderHover(
-    info: HoverInfo | BuiltinHover
+    info: HoverInfo | Omit<BuiltinHover, 'range'>,
+    libraryPrefix?: (filename: string) => string
 ): vscode.MarkdownString {
     const markdown = new vscode.MarkdownString();
 
     markdown.isTrusted = false;
 
     if ('builtin' in info) {
-        markdown.appendCodeblock(info.signature, 'scad');
+        markdown.appendCodeblock(`(built-in) ${info.signature}`, 'scad');
         markdown.appendMarkdown('\n\n');
         if (info.deprecated) markdown.appendMarkdown('**Deprecated** · ');
         markdown.appendText(info.synopsis);
@@ -82,14 +83,20 @@ export function renderHover(
     }
 
     // Classification and declaration
-    markdown.appendCodeblock(formatHeader(info), 'scad');
+    markdown.appendCodeblock(
+        (libraryPrefix?.(info.filename) ?? '') + formatHeader(info),
+        'scad'
+    );
 
     // Owning declaration for parameters
     if (info.kind === 'parameter' && info.signature) {
         markdown.appendCodeblock(info.signature.text, 'scad');
     }
 
-    const { synopsis, details } = splitDocumentation(info.documentation);
+    const { synopsis, details } = splitDocumentation(
+        info.documentation,
+        info.kind
+    );
     if (synopsis) {
         markdown.appendMarkdown('\n\n');
         markdown.appendMarkdown(synopsis);
@@ -108,6 +115,36 @@ export function renderHover(
     markdown.appendText(`${filename}:${line}`);
     markdown.appendMarkdown(`](<${uri.toString()}>)`);
 
+    if (info.customizer) {
+        const c = info.customizer;
+        markdown.appendMarkdown('\n\n**Customizer**\n\n');
+        const fields = [
+            ['Group', c.group],
+            ['Control', c.control],
+            ['Default', JSON.stringify(c.defaultValue)],
+        ];
+        if (c.maximum !== undefined)
+            fields.push(['Range', c.minimum + ' to ' + c.maximum]);
+        if (c.step !== undefined) fields.push(['Step', String(c.step)]);
+        if (c.maxLength !== undefined)
+            fields.push(['Maximum length', String(c.maxLength)]);
+        if (c.options)
+            fields.push([
+                'Options',
+                c.options
+                    .map((o) =>
+                        o.value === o.label
+                            ? o.value
+                            : o.value + ' (' + o.label + ')'
+                    )
+                    .join(', '),
+            ]);
+        for (const [label, value] of fields) {
+            markdown.appendMarkdown('- **' + label + '** — ');
+            markdown.appendText(value);
+            markdown.appendMarkdown('\n');
+        }
+    }
     if (details) {
         markdown.appendMarkdown('\n\n');
         markdown.appendMarkdown(details);

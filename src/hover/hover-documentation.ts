@@ -4,13 +4,20 @@ export interface HoverDocumentation {
 }
 
 /** Split formatted DocsGen sections without reformatting examples or ordinary Markdown. */
-export function splitDocumentation(markdown = ''): HoverDocumentation {
+export function splitDocumentation(
+    markdown = '',
+    kind?: string
+): HoverDocumentation {
     const text = markdown.trim();
     const title =
         /^\*\*(?:Module|Function|Function&Module|Constant|Variable)\*\* [\u2014-] [^\n]+(?:\n\n|$)/.exec(
             text
         );
-    if (!title) return { synopsis: '', details: markdown };
+    if (!title) {
+        if (kind === 'variable' && text && !text.includes('\n'))
+            return { synopsis: text, details: '' };
+        return { synopsis: '', details: markdown };
+    }
 
     const body = text.slice(title[0].length);
     const sections = body.split(

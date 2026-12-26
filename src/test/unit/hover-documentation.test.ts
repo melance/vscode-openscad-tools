@@ -3,6 +3,18 @@ import * as assert from 'node:assert/strict';
 import { splitDocumentation } from '../../hover/hover-documentation';
 
 suite('Hover documentation', () => {
+    test('places one-line variable comments above the location', () => {
+        const text = 'Number of squares x,y';
+        assert.deepEqual(splitDocumentation(text, 'variable'), {
+            synopsis: text,
+            details: '',
+        });
+        const longer = 'Line one\nLine two';
+        assert.deepEqual(splitDocumentation(longer, 'variable'), {
+            synopsis: '',
+            details: longer,
+        });
+    });
     test('keeps the synopsis separate from examples and argument tables', () => {
         const details =
             '**Usage**\n\n```scad\nxcopies(10) cube(1);\n```\n\n**Arguments**\n\n| Name | Value |\n| --- | --- |';

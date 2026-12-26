@@ -10,6 +10,7 @@ import * as vscode from 'vscode';
 import { Cheatsheet } from 'src/cheatsheet/cheatsheet-panel';
 import { registerFolding } from './folding/folding-provider';
 import { LoggingService } from './logging-service';
+import { registerRegionCompletion } from './snippets/region-completion';
 
 const extensionName = process.env.EXTENSION_NAME || 'lb.openscad-tools';
 const extensionVersion = process.env.EXTENSION_VERSION || '0.0.0';
@@ -64,6 +65,7 @@ export function activate(context: vscode.ExtensionContext): void {
     ];
 
     registerFolding(context);
+    registerRegionCompletion(context);
 
     // Register commands, event listeners, and status bar item
     context.subscriptions.push(

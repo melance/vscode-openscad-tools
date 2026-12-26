@@ -9,10 +9,19 @@ import * as vscode from 'vscode';
 import { Cheatsheet } from 'src/cheatsheet/cheatsheet-panel';
 import { OpenscadExecutableManager } from 'src/preview/openscad-exe';
 import { PreviewManager } from 'src/preview/preview-manager';
+import { registerBuiltinDimming } from './builtins/builtin-dimming';
+import { registerSymbolCompletion } from './completion/builtin-provider';
 import { registerPathCompletion } from './completion/path-completion-provider';
+import { registerSignatureHelp } from './completion/signature-provider';
 import { registerFolding } from './folding/folding-provider';
 import { registerHover } from './hover/hover-provider';
+import { registerDefinition } from './language/definition-provider';
+import { registerDocumentSymbols } from './language/document-symbol-provider';
+import { registerReferences } from './language/reference-provider';
+import { registerRename } from './language/rename-provider';
 import { LoggingService } from './logging-service';
+import { registerRegionCompletion } from './snippets/region-completion';
+import { registerSnippets } from './snippets/snippet-commands';
 
 const extensionName = process.env.EXTENSION_NAME || 'lb.openscad-tools';
 const extensionVersion = process.env.EXTENSION_VERSION || '0.0.0';
@@ -73,7 +82,16 @@ export function activate(context: vscode.ExtensionContext): void {
     ];
 
     registerFolding(context);
+    registerRegionCompletion(context);
+    registerSnippets(context);
+    registerBuiltinDimming(context, executableManager);
+    registerDocumentSymbols(context);
     registerHover(context, executableManager);
+    registerDefinition(context, executableManager);
+    registerReferences(context, executableManager);
+    registerRename(context, executableManager);
+    registerSymbolCompletion(context, executableManager);
+    registerSignatureHelp(context, executableManager);
     registerPathCompletion(context, executableManager);
 
     // Register commands, event listeners, and status bar item

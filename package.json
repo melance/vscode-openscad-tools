@@ -35,6 +35,18 @@
     "contributes": {
         "commands": [
             {
+                "command": "openscad.wrapRegion",
+                "title": "Wrap with Region",
+                "enablement": "config.openscad.regions.enabled",
+                "category": "OpenSCAD"
+            },
+            {
+                "command": "openscad.insertDocumentation",
+                "title": "Insert Documentation Comment",
+                "enablement": "openscad.canInsertDocumentation",
+                "category": "OpenSCAD"
+            },
+            {
                 "command": "openscad.cheatsheet",
                 "title": "Open Cheatsheet",
                 "category": "OpenSCAD"
@@ -105,6 +117,18 @@
             }
         ],
         "menus": {
+            "editor/context": [
+                {
+                    "command": "openscad.wrapRegion",
+                    "when": "editorLangId == scad && !editorReadonly && !virtualWorkspace && config.openscad.regions.enabled",
+                    "group": "1_modification@1"
+                },
+                {
+                    "command": "openscad.insertDocumentation",
+                    "when": "editorLangId == scad && !editorReadonly && !virtualWorkspace",
+                    "group": "1_modification@2"
+                }
+            ],
             "editor/title": [
                 {
                     "command": "openscad.preview",
@@ -151,6 +175,14 @@
                 }
             ],
             "commandPalette": [
+                {
+                    "command": "openscad.wrapRegion",
+                    "when": "editorLangId == scad && !editorReadonly && !virtualWorkspace && config.openscad.regions.enabled"
+                },
+                {
+                    "command": "openscad.insertDocumentation",
+                    "when": "editorLangId == scad && !editorReadonly && !virtualWorkspace"
+                },
                 {
                     "command": "openscad.preview",
                     "when": "editorLangId == scad || resourceLangId == scad"
@@ -227,6 +259,102 @@
         "configuration": {
             "title": "OpenSCAD",
             "properties": {
+                "openscad.builtinDimming": {
+                    "type": "integer",
+                    "scope": "resource",
+                    "default": 15,
+                    "minimum": 0,
+                    "maximum": 50,
+                    "description": "Reduce the opacity of built-in modules, functions, variables and constants by this percentage in dark themes. Set to 0 to disable. High-contrast themes are unchanged."
+                },
+                "openscad.documentationTemplates": {
+                    "type": "object",
+                    "scope": "resource",
+                    "default": {
+                        "module": [
+                            "// Module: {{name}}()",
+                            "// Synopsis: {{edit:Short summary}}",
+                            "// Usage:",
+                            "//   {{usage}}",
+                            "// Description:",
+                            "//   {{edit:Describe the behavior.}}",
+                            "{{arguments}}"
+                        ],
+                        "function": [
+                            "// Function: {{name}}()",
+                            "// Synopsis: {{edit:Short summary}}",
+                            "// Usage:",
+                            "//   {{usage}}",
+                            "// Description:",
+                            "//   {{edit:Describe the behavior.}}",
+                            "{{arguments}}"
+                        ],
+                        "variable": [
+                            "// Constant: {{name}}",
+                            "// Synopsis: {{edit:Short summary}}",
+                            "// Description:",
+                            "//   {{edit:Describe the value.}}"
+                        ],
+                        "argumentsHeader": "// Arguments:",
+                        "argument": "//   {{argument}} = {{edit:Description}}"
+                    },
+                    "description": "Templates for Insert Documentation Comment. Use {{name}}, {{kind}}, {{parameters}}, {{usage}}, {{arguments}} on a separate line, and {{edit:placeholder}} for Tab stops.",
+                    "additionalProperties": false,
+                    "properties": {
+                        "module": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "function": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "variable": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "argumentsHeader": {
+                            "type": "string",
+                            "description": "Heading for nonempty argument lists. Leave empty to omit."
+                        },
+                        "argument": {
+                            "type": "string",
+                            "description": "Repeated for each parameter. Use {{argument}} for its name and {{default}} for its default value."
+                        }
+                    }
+                },
+                "openscad.libraryLabels": {
+                    "type": "array",
+                    "scope": "resource",
+                    "default": [],
+                    "description": "Show a library label before declarations in hover and completion documentation. The most specific matching directory wins. This setting does not change import resolution.",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "path",
+                            "library"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "path": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Absolute library directory, including all subdirectories."
+                            },
+                            "library": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Short display name, without parentheses."
+                            }
+                        }
+                    }
+                },
                 "openscad.targetVersion": {
                     "type": "string",
                     "enum": ["2021.01", "nightly"],
@@ -378,7 +506,7 @@
                     "type": "boolean",
                     "default": true,
                     "scope": "resource",
-                    "markdownDescription": "Enable folding and highlighting of `#region` and `#endregion` comments"
+                    "markdownDescription": "Enable the Wrap with Region command, the region snippet, folding and highlighting of `#region` and `#endregion` comments"
                 },
                 "openscad.cheatsheet.displayInStatusBar": {
                     "type": "string",

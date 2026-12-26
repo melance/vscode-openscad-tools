@@ -87,11 +87,56 @@ You can also set a naming scheme to automatically name exported files. See [Auto
 
 ![openscad-export](media/screenshots/openscad-export.gif)
 
+## Regions and documentation snippets
+
+In a writable OpenSCAD editor, use the context menu or Command Palette.
+
+- **OpenSCAD: Wrap with Region** wraps the selected lines (or current line) in `//#region` and `//#endregion`. Type `region` for an empty region snippet. Set `openscad.regions.enabled` to `false` to hide the command and snippet.
+- **OpenSCAD: Insert Documentation Comment** inserts a comment above the module, function or variable at the cursor. You can also place the cursor on a blank line directly above it. Use Tab to move between editable fields.
+
+The default templates use BOSL2 conventions. Override individual templates in user or workspace settings. For example, use this compact format for functions.
+
+```json
+{
+    "openscad.documentationTemplates": {
+        "function": [
+            "/** {{name}}({{parameters}})",
+            " * {{edit:Summary}}",
+            "{{arguments}}",
+            " */"
+        ],
+        "argumentsHeader": "",
+        "argument": " * @param {{argument}} {{edit:Description}}"
+    }
+}
+```
+
+The `module`, `function` and `variable` templates are arrays of lines. Use `{{kind}}`, `{{name}}`, `{{parameters}}` (comma-separated names), `{{usage}}` and `{{edit:placeholder}}`. Put `{{arguments}}` on its own line to insert the shared heading and one row per parameter. The row also supports `{{argument}}` and `{{default}}`. With no parameters, both heading and rows disappear. Changing templates affects new comments only.
+
+## Built-in highlighting
+
+On dark themes, built-in modules, functions, special variables and constants use 85% opacity by default. Set `openscad.builtinDimming` to a percentage from 0 to 50 in user or workspace settings. Use `0` to disable dimming. Light and high-contrast themes keep their original colors. Local and imported overrides retain normal styling.
+
 ## Built-in hover
 
 Hover over a built-in such as `cube()`, `sin()`, `$fn`, or `include` to see its syntax, description, and documentation link. Local declarations and imported symbols take precedence. Named-only arguments appear below the signature.
 
 The `openscad.targetVersion` setting defaults to `2021.01`. Select `nightly` for snapshot features such as `object()` and `is_object()`. The Nightly catalog targets 2026.11.30. Add `roof` to `openscad.experimentalFeatures` to show its experimental hover. These settings do not change the preview executable or enable features in OpenSCAD.
+
+## Library labels
+
+Use `openscad.libraryLabels` in user or workspace settings to identify the source of declarations in hover and autocomplete documentation.
+
+```json
+{
+    "openscad.libraryLabels": [
+        { "path": "C:/OpenSCAD/Libraries", "library": "Local" },
+        { "path": "C:/OpenSCAD/Libraries/BOSL2", "library": "BOSL2" }
+    ]
+}
+```
+
+The most specific absolute directory containing the declaration wins, including subdirectories. The first entry wins ties. In this example, `move()` from BOSL2 appears as `(BOSL2) module move(...)`. Unmatched files keep their existing headers. Labels do not change import paths.
 
 ## Built-in Cheatsheet
 
