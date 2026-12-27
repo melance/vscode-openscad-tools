@@ -570,7 +570,7 @@
         "test": "pnpm run compile-tests && node ./dist/test/run-test.js",
         "test-web": "vscode-test-web --browserType=chromium --extensionDevelopmentPath=. --extensionTestsPath=dist/web/test/suite/index.js",
         "test-unit": "ts-node src/test/run-unit-tests.ts",
-        "pretest": "pnpm run compile-web",
+        "pretest": "pnpm run compile",
         "vscode:prepublish": "pnpm run package",
         "lint": "eslint -c eslint.config.mjs src",
         "format": "prettier --config .prettierrc.json --write ./src/**/*.ts && eslint -c eslint.config.mjs src --fix",

@@ -9,9 +9,9 @@ export async function run(): Promise<void> {
         color: true,
     });
 
-    const testsRoot = path.resolve(__dirname, '..');
+    const testsRoot = __dirname;
 
-    const files = await glob('**/**.test.js', { cwd: testsRoot });
+    const files = await glob('**/*.test.js', { cwd: testsRoot });
 
     // Add files to the test suite
     for (const f of files) mocha.addFile(path.resolve(testsRoot, f));
