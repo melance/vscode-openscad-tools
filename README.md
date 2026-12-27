@@ -192,6 +192,21 @@ See the changelog [here](CHANGELOG.md).
 
 Install [pnpm](https://pnpm.io/installation) and run `pnpm install` from the repository root.
 
+### Developing with a local language core
+
+The default install uses the pinned npm release of `openscad-language-core`. To test changes from a sibling checkout, run these commands from the extension root after installing the extension dependencies.
+
+    pnpm --dir ../openscad-language-core install --frozen-lockfile
+    pnpm --dir ../openscad-language-core build
+    pnpm link ../openscad-language-core
+
+Rebuild the core after changing its source. To return to the registry package, run the following commands.
+
+    pnpm unlink openscad-language-core
+    pnpm install --frozen-lockfile
+
+Check `git diff -- package.json pnpm-workspace.yaml pnpm-lock.yaml` before committing. Keep local link overrides out of the release.
+
 ### Running Unit Tests
 
 Run the unit tests from the repository root:
