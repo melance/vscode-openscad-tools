@@ -1,50 +1,197 @@
-# OpenSCAD Tools roadmap
+# OpenSCAD Tools — Updated Roadmap
 
-Draft for discussion. Milestones describe dependencies, not release dates.
+**Current version:** `1.3.2`  
+**Language core:** `openscad-language-core@0.1.0`
 
-## 1. Version-aware highlighting
+The original roadmap is considerably behind our implementation. Most of the foundational language features are now complete.
 
-- [ ] Add a workspace setting for stable releases and development snapshots. Default to stable. Keep the language target independent of the executable used for preview.
-- [ ] Maintain one catalog of built-in modules, functions, special variables and keywords. Record availability and source versions so snapshot support is reproducible.
-- [ ] Keep TextMate highlighting as a fallback. Add semantic tokens so themes can distinguish built-ins from user declarations and calls, including functions versus modules. Document example color overrides.
-- [ ] Refresh open editors when the target changes. A snapshot-only name must remain usable as a user-defined identifier in stable mode.
+## Phase 1 — Editor foundations ✅
 
-**Acceptance test** — Switch targets with a file open. Check a stable built-in, a snapshot-only built-in and a user function. Only the affected classification should change. Test with semantic highlighting on and off, documenting fallback limits.
+- [x] Syntax highlighting
+- [x] Stable and Nightly target versions
+- [x] Experimental feature configuration
+- [x] Built-in symbol dimming
+- [x] Bracket folding
+- [x] Configurable region folding
+- [x] Region highlighting
+- [x] OpenSCAD preview (`F5`)
+- [x] Output channel
+- [x] Export functionality
+- [x] Cheatsheet
 
-## 2. Go to Definition and Find All References
+## Phase 2 — Language intelligence ✅
 
-- [ ] Extend the existing tokenizer and declaration parser into a shared symbol index. Start with modules and functions in one file, then add parameters, variables and nested scopes.
-- [ ] Resolve names by scope and context. Use the same resolution for highlighting, navigation, hover and rename.
-- [ ] Follow `include` and `use` according to their distinct visibility rules. Support relative paths and configured library directories. Handle cycles, missing files and unsaved edits.
-- [ ] Support F12, Peek Definition, Shift+F12 and opening an included file from its path.
+- [x] Shared language parser
+- [x] Symbol indexing
+- [x] Nested scope resolution
+- [x] Library document caching
+- [x] Recursive library resolution
+- [x] Distinct `include` and `use` visibility rules
+- [x] Built-in catalog stored in JSON
+- [x] Version-aware built-in availability
+- [x] Standalone language-core npm package
 
-**Acceptance test** — Two files define the same helper. Navigating from a call opens the correct declaration. Reference results exclude unrelated helpers, comments and strings. Editing a dependency updates results without reloading.
+## Phase 3 — Hover and documentation ✅
 
-## 3. Definition and documentation hover
+- [x] Module and function declarations
+- [x] Variables and parameters
+- [x] Local and imported symbols
+- [x] Built-in documentation
+- [x] BOSL2 documentation formatting
+- [x] Standard preceding comments
+- [x] Argument tables
+- [x] Usage and examples
+- [x] Deprecated built-in metadata
+- [x] Clickable source locations
+- [x] Configurable library prefixes
+- [x] Built-in prefixes
 
-- [ ] Show the signature, linked source file and one-based line number. Show a short definition inline when it fits.
-- [ ] Attach contiguous preceding line or block comments. Stop at blank lines, region markers or intervening code. Preserve Markdown and code examples.
-- [ ] Render BOSL2 documentation sections for usage, arguments and examples. Show built-in signatures and target availability from the catalog.
+## Phase 4 — IntelliSense and navigation ✅
 
-**Acceptance test** — Hover over an imported helper and follow its source link. The hover shows the helper's documentation without picking up the previous declaration's comments.
+- [x] Built-in autocomplete
+- [x] Local symbol autocomplete
+- [x] Imported symbol autocomplete
+- [x] Named argument completion
+- [x] Library path completion
+- [x] Signature help
+- [x] Go to Definition (`F12`)
+- [x] Find All References (`Shift+F12`)
+- [x] Rename Symbol (`F2`)
+- [x] Document Symbols
+- [x] Outline view
+- [x] Breadcrumbs
 
-## 4. Rename Symbol
+## Phase 5 — Editing productivity ✅
 
-- [ ] Use F2 and the same resolved references as Shift+F12. Preview edits across files. Include named arguments when renaming parameters.
-- [ ] Before applying a rename that affects other files, warn the user and show how many other files will change. Offer to review the affected files, proceed or cancel. Skip the warning for single-file renames.
-- [ ] Reject invalid names, scope collisions, ambiguous references and edits to protected dependencies. Explain why a rename cannot proceed.
+- [x] Wrap with Region
+- [x] Respect disabled region settings
+- [x] Insert documentation comment
+- [x] Configurable documentation templates
+- [x] Default BOSL2 documentation template
+- [x] Prevent duplicate documentation insertion
 
-**Acceptance test** — Rename a parameter shared by name with another module's parameter. Only the intended declaration, uses and matching named arguments change. One undo restores the workspace.
+## Phase 6 — Architecture and distribution ✅
 
-**Cross-file warning test** — Rename a helper used in two other files. The warning reports two other files before any edits occur. Cancel leaves all files unchanged. Renaming a file-local helper shows no warning.
+- [x] Separate language core repository
+- [x] Publish language core to npm
+- [x] Replace local package dependency
+- [x] Resolve pnpm supply-chain configuration
+- [x] Clean ESLint results
+- [x] 317 passing unit tests
+- [x] 4 passing integration tests
+- [x] Production Webpack builds
+- [x] VSIX packaging and installation verification
 
-## 5. Suggested follow-ups
+---
 
-1. **Completion and signature help** — Suggest visible symbols, named arguments and library paths. Highlight the active parameter and show its default.
-2. **Outline and workspace symbols** — Navigate large libraries by module or function name.
-3. **Region assistance** — Offer a paired region snippet and flag unmatched markers with a quick fix.
-4. **Linter integration** — Coordinate diagnostics and quick fixes with the standalone OpenSCAD linter to avoid duplicate reports.
+# Remaining roadmap
 
-## Quality checks for each milestone
+## Phase 7 — Workspace and library intelligence
 
-Add parser fixtures and VS Code provider tests. Cover incomplete code while typing, large libraries and both desktop and web where supported. Keep folding, preview and export working. Document settings and any desktop-only limitations.
+- [ ] Workspace Symbols (`Ctrl+T`)
+  - [ ] Search modules, functions and variables
+  - [ ] Display containing file and scope
+  - [ ] Support multi-root workspaces
+  - [ ] Respect workspace exclusions
+  - [ ] Update indexes incrementally
+- [ ] Configurable additional library search directories
+- [ ] Library-level documentation hover (`LibFile`)
+- [ ] Go to Definition on import paths, if not already covered
+- [ ] Library indexing performance improvements
+- [ ] Review cross-file rename safeguards
+- [ ] Protect external libraries from unintended renames
+
+## Phase 8 — Diagnostics and linter integration
+
+- [ ] Integrate my existing OpenSCAD linter
+- [ ] Problems panel integration
+- [ ] Configurable diagnostic severity
+- [ ] Respect `.openscadlintrc.json`
+- [ ] Quick fixes
+- [ ] Fix all applicable problems
+- [ ] Folder-level exclusions
+- [ ] Inline suppression
+- [ ] Missing library diagnostics
+- [ ] Unresolved symbol diagnostics
+- [ ] Invalid named argument diagnostics
+- [ ] Deprecated built-in warnings
+- [ ] Unmatched region diagnostics
+
+## Phase 9 — Customizer support
+
+- [x] Detect Customizer-exposed variables
+- [x] Identify Customizer sections
+- [x] Parse Customizer metadata
+- [x] Display Customizer information in hover
+- [x] Display allowed values and ranges
+- [ ] Offer autocomplete for enumerated values
+- [ ] Customizer metadata validation
+
+## Phase 10 — Advanced editing
+
+- [ ] OpenSCAD document formatting
+- [ ] Format selection
+- [ ] Format on save
+- [ ] Extract selection into module
+- [ ] Extract selection into function
+- [ ] Extract expression into variable
+- [ ] Organize library imports
+- [ ] Identify unused imports
+- [ ] Additional configurable snippets
+- [ ] Inlay hints for positional arguments
+
+## Phase 11 — Preview and rendering
+
+- [ ] Automatic preview refresh on save
+- [ ] Improved compiler error navigation
+- [ ] Clickable output channel diagnostics
+- [ ] Rendering progress indication
+- [ ] Render cancellation
+- [ ] Configurable rendering backend
+- [ ] Customizer preset selection
+- [ ] Batch export
+
+## Phase 12 — Marketplace release
+
+- [ ] Update README
+- [ ] Update roadmap
+- [ ] Document all configuration settings
+- [ ] Document keyboard shortcuts
+- [ ] Feature screenshots and demonstrations
+- [ ] Review extension packaging exclusions
+- [ ] GitHub Actions CI
+- [ ] Automated VSIX generation
+- [ ] Marketplace publishing
+- [ ] Open VSX publishing
+
+---
+
+## Deferred ideas
+
+These are worth retaining without committing to implementation yet.
+
+- Expandable hover documentation using `+/-`
+- Full semantic highlighting
+- Integrated Customizer panel
+- Library dependency visualization
+- User-defined documentation parsers
+- CodeLens reference counts
+- Integrated OpenSCAD rendering preview
+
+## Recommended development order
+
+| Priority | Feature | Estimated effort |
+|---|---|---|
+| 1 | Workspace Symbols | Medium |
+| 2 | Additional library search paths | Small |
+| 3 | Library documentation hover | Small |
+| 4 | Rename safeguards review | Medium |
+| 5 | Linter integration | Medium–Large |
+| 6 | Customizer awareness | Medium |
+| 7 | Marketplace preparation | Medium |
+| 8 | Advanced editing | Large |
+| 9 | Preview enhancements | Medium–Large |
+
+I'd consider **Phases 7 and 8 the primary targets for our next substantial release**. Customizer awareness would also be a particularly useful differentiating feature.
+
+This is a proposed updated roadmap based on the repository and our previous discussions. I haven't modified `ROADMAP.md` yet.

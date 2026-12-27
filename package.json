@@ -1,7 +1,7 @@
 {
     "name": "openscad-tools",
     "displayName": "OpenSCAD Tools",
-    "description": "OpenSCAD syntax highlighting, code folding, regions, snippets, and preview in VS Code.",
+    "description": "OpenSCAD language support for VS Code with syntax highlighting, autocomplete, documentation hover, symbol navigation, and snippets.",
     "version": "1.3.2",
     "publisher": "lb",
     "author": "Lance Boudreaux",
