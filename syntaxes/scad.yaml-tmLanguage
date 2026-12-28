@@ -155,7 +155,6 @@ patterns:
 #################################################################
 
 - include: '#let_keyword'
-- include: '#function_builtin'
 
 repository:
   brace_block:
@@ -254,29 +253,6 @@ repository:
         - match: \$\{[\w#]+(:.*?)?\}
           name: constant.character.format.exportNameFormat.scad
   
-  function_builtin:
-    patterns:
-    - name: support.function.scad
-      match: \b(concat|lookupstr|chr|ord|search|version|version_num|parent_module)\b
-    - name: support.function.scad
-      match: \b(children|echo|group|offset|render)\b
-    - name: support.function.type-test.scad
-      match: \b(is_undef|is_bool|is_num|is_string|is_list)\b
-    - name: support.function.math.scad
-      match: \b(abs|sign|floor|round|ceil|ln|len|log|pow|sqrt|exp|rands|min|max|norm|cross)\b
-    - name: support.function.math.trig.scad
-      match: \b(sin|cos|asin|acos|tan|atan|atan2)\b
-    - name: support.function.transform.scad
-      match: \b(scale|translate|rotate|multmatrix|color|projection|hull|resize|mirror|minkowski)\b
-    - name: support.function.boolean.scad
-      match: \b(union|difference|intersection)\b
-    - name: support.function.prim3d.scad
-      match: \b(cube|sphere|cylinder|polyhedron)\b
-    - name: support.function.prim2d.scad
-      match: \b(square|circle|polygon|text)\b
-    - name: support.function.extrude.scad
-      match: \b(linear_extrude|rotate_extrude)\b
-
   include:
     # include|use <file.scad>
     match: \b((include|use))\b(?:[ \t]*((<)[^>]*(>?)))?

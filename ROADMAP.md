@@ -1,9 +1,4 @@
-# OpenSCAD Tools — Updated Roadmap
-
-**Current version:** `1.3.2`  
-**Language core:** `openscad-language-core@0.1.0`
-
-The original roadmap is considerably behind our implementation. Most of the foundational language features are now complete.
+# OpenSCAD Tools — Roadmap
 
 ## Phase 1 — Editor foundations ✅
 
@@ -82,116 +77,46 @@ The original roadmap is considerably behind our implementation. Most of the foun
 - [x] Production Webpack builds
 - [x] VSIX packaging and installation verification
 
----
-
-# Remaining roadmap
-
-## Phase 7 — Workspace and library intelligence
-
+## Phase 7 — Workspace intelligence
 - [ ] Workspace Symbols (`Ctrl+T`)
-  - [ ] Search modules, functions and variables
-  - [ ] Display containing file and scope
-  - [ ] Support multi-root workspaces
-  - [ ] Respect workspace exclusions
-  - [ ] Update indexes incrementally
-- [ ] Configurable additional library search directories
-- [ ] Library-level documentation hover (`LibFile`)
-- [ ] Go to Definition on import paths, if not already covered
-- [ ] Library indexing performance improvements
-- [ ] Review cross-file rename safeguards
-- [ ] Protect external libraries from unintended renames
+- [ ] Additional library search paths
+- [ ] Library-level documentation hover
+- [ ] Rename safeguards review
 
-## Phase 8 — Diagnostics and linter integration
+## Phase 8 — Semantic highlighting
+- [ ] Module and function classification
+- [ ] Built-in versus user-defined symbols
+- [ ] Local versus imported symbols
+- [ ] Global versus local variables
+- [ ] Customizer variables
+- [ ] Parameters and named arguments
+- [ ] Loop iterators
+- [ ] Deprecated symbols
+- [ ] User-configurable styling
+- [ ] Compatibility with existing built-in dimming
 
-- [ ] Integrate my existing OpenSCAD linter
-- [ ] Problems panel integration
-- [ ] Configurable diagnostic severity
-- [ ] Respect `.openscadlintrc.json`
-- [ ] Quick fixes
-- [ ] Fix all applicable problems
-- [ ] Folder-level exclusions
-- [ ] Inline suppression
-- [ ] Missing library diagnostics
-- [ ] Unresolved symbol diagnostics
-- [ ] Invalid named argument diagnostics
-- [ ] Deprecated built-in warnings
-- [ ] Unmatched region diagnostics
+## Phase 9 — Library dependency visualization
+- [ ] Dependency tree sidebar
+- [ ] Distinguish `include` and `use`
+- [ ] Circular dependency identification
+- [ ] Missing dependency identification
+- [ ] Reverse dependency navigation
+- [ ] Collapsible external libraries
+- [ ] Dependency graph (optional)
 
-## Phase 9 — Customizer support
+## Phase 10 — Linter integration
+- [ ] Integrate the standalone linter
+- [ ] Diagnostics and quick fixes
+- [ ] Configuration and suppression support
 
-- [x] Detect Customizer-exposed variables
-- [x] Identify Customizer sections
-- [x] Parse Customizer metadata
-- [x] Display Customizer information in hover
-- [x] Display allowed values and ranges
-- [ ] Offer autocomplete for enumerated values
-- [ ] Customizer metadata validation
+## Phase 11 — Documentation extensibility
+- [ ] Additional documentation formats
+- [ ] User-defined documentation parsers
+- [ ] Configurable section mappings
+- [ ] Integration with documentation templates
 
-## Phase 10 — Advanced editing
+## Deferred indefinitely
 
-- [ ] OpenSCAD document formatting
-- [ ] Format selection
-- [ ] Format on save
-- [ ] Extract selection into module
-- [ ] Extract selection into function
-- [ ] Extract expression into variable
-- [ ] Organize library imports
-- [ ] Identify unused imports
-- [ ] Additional configurable snippets
-- [ ] Inlay hints for positional arguments
-
-## Phase 11 — Preview and rendering
-
-- [ ] Automatic preview refresh on save
-- [ ] Improved compiler error navigation
-- [ ] Clickable output channel diagnostics
-- [ ] Rendering progress indication
-- [ ] Render cancellation
-- [ ] Configurable rendering backend
-- [ ] Customizer preset selection
-- [ ] Batch export
-
-## Phase 12 — Marketplace release
-
-- [ ] Update README
-- [ ] Update roadmap
-- [ ] Document all configuration settings
-- [ ] Document keyboard shortcuts
-- [ ] Feature screenshots and demonstrations
-- [ ] Review extension packaging exclusions
-- [ ] GitHub Actions CI
-- [ ] Automated VSIX generation
-- [ ] Marketplace publishing
-- [ ] Open VSX publishing
-
----
-
-## Deferred ideas
-
-These are worth retaining without committing to implementation yet.
-
-- Expandable hover documentation using `+/-`
-- Full semantic highlighting
 - Integrated Customizer panel
-- Library dependency visualization
-- User-defined documentation parsers
+- Integrated rendering preview
 - CodeLens reference counts
-- Integrated OpenSCAD rendering preview
-
-## Recommended development order
-
-| Priority | Feature | Estimated effort |
-|---|---|---|
-| 1 | Workspace Symbols | Medium |
-| 2 | Additional library search paths | Small |
-| 3 | Library documentation hover | Small |
-| 4 | Rename safeguards review | Medium |
-| 5 | Linter integration | Medium–Large |
-| 6 | Customizer awareness | Medium |
-| 7 | Marketplace preparation | Medium |
-| 8 | Advanced editing | Large |
-| 9 | Preview enhancements | Medium–Large |
-
-I'd consider **Phases 7 and 8 the primary targets for our next substantial release**. Customizer awareness would also be a particularly useful differentiating feature.
-
-This is a proposed updated roadmap based on the repository and our previous discussions. I haven't modified `ROADMAP.md` yet.
